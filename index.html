@@ -32,7 +32,7 @@ html,body{margin:0;height:100%;background:#0A0F24;overflow:hidden;font-family:sy
 </head>
 <body>
 <iframe id="app" title="VedhaOne" allow="geolocation; clipboard-write; autoplay; fullscreen"></iframe>
-<div id="splash"><div class="bx"><svg width="210" height="210" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="66" fill="none" stroke="#1d2550" stroke-width="6"/><circle cx="75" cy="75" r="66" fill="none" stroke="#00E5FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="120 300"/><circle cx="141" cy="75" r="6" fill="#FFB23A"/></svg><img src="apple-touch-icon.png" alt=""></div><div class="bn">Vedha<span>One</span></div><div class="bt" id="bt"><span>Opening VedhaOne…</span><span>Getting your day ready…</span><span>Almost ready</span></div><div class="bd"><i></i><i></i><i></i></div><div id="msg">Please open your own VedhaOne link once (the one Mr. Vinoth (Admin) sent you). After that, this icon opens your app.</div></div>
+<div id="splash"><div class="bx"><svg width="210" height="210" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="66" fill="none" stroke="#1d2550" stroke-width="6"/><circle cx="75" cy="75" r="66" fill="none" stroke="#00E5FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="120 300"/><circle cx="141" cy="75" r="6" fill="#FFB23A"/></svg><img src="apple-touch-icon.png" alt=""></div><div class="bn">Vedha<span>One</span></div><div class="bt" id="bt"><span>Opening VedhaOne…</span><span>Getting your day ready…</span><span>Almost ready</span></div><div class="bd"><i></i><i></i><i></i></div><div id="lnMsg" style="display:none;max-width:300px;text-align:center;font:700 15px Nunito,system-ui,sans-serif;color:#AEB6D9;padding:0 16px"></div><button id="lnRetry" onclick="window.vhRetry&&window.vhRetry()" style="display:none;border:0;border-radius:14px;padding:12px 22px;font:900 16px Nunito,system-ui,sans-serif;background:#00E5FF;color:#04121F">Try again</button><div id="msg">Please open your own VedhaOne link once (the one Mr. Vinoth (Admin) sent you). After that, this icon opens your app.</div></div>
 <div id="pa"></div><style id="pg"></style>
 <script>
 (function () {
@@ -54,22 +54,39 @@ html,body{margin:0;height:100%;background:#0A0F24;overflow:hidden;font-family:sy
   document.title = name; var LN = { admin: ["Getting today's punches…", 'Checking fees and duty…', 'Almost ready, Mr. Vinoth'], corr: ["Getting today's staff…", 'Checking birthdays and fees…', 'Almost ready, Sir'], feedesk: ['Opening the fee desk…', 'Loading receipts…', 'Almost ready'] }; LN.admindesk = LN.admin; var ln = LN[view] || ['Getting your day ready…', 'Checking homework and leave…', 'Almost ready']; var bs = document.querySelectorAll('#bt span'); for (var i = 0; i < 3; i++) bs[i].textContent = ln[i];
   document.querySelector('meta[name="apple-mobile-web-app-title"]').setAttribute('content', name);
   var f = document.getElementById('app');
-  f.addEventListener('load', function () { setTimeout(function () { sp.style.opacity = '0'; setTimeout(function () { sp.style.display = 'none'; }, 400); }, 900); });
-  f.src = EXEC + '?' + keep;
-  setTimeout(function () { sp.style.opacity = '0'; setTimeout(function () { sp.style.display = 'none'; }, 400); }, 8000);
+  /* Opening: keep the splash until the app itself says it has arrived (vh-up) and finished its first screen (vh-ready).
+     If nothing arrives, retry quietly; after 3 tries show a Try again button – never a blank page. */
+  var up = 0, ready = 0, tries = 0, tUp = null, tReady = null, alive = 0, hiddenAt = 0, checking = false;
+  var hideSplash = function () { sp.style.opacity = '0'; setTimeout(function () { if (sp.style.opacity === '0') sp.style.display = 'none'; }, 400); };
+  var showSplash = function (txt) { sp.style.display = ''; sp.style.opacity = '1'; var m = document.getElementById('lnMsg'); if (m) { m.textContent = txt || ''; m.style.display = txt ? 'block' : 'none'; } var r = document.getElementById('lnRetry'); if (r) r.style.display = 'none'; };
+  var giveUp = function () { showSplash('The connection is slow. Check your internet and tap Try again.'); var r = document.getElementById('lnRetry'); if (r) r.style.display = 'inline-block'; };
+  var load = function () {
+    tries++; up = 0; ready = 0; clearTimeout(tUp); clearTimeout(tReady);
+    showSplash(tries > 1 ? 'Still connecting… (try ' + tries + ')' : '');
+    f.src = EXEC + '?' + keep + (tries > 1 ? '&r=' + Date.now() : '');
+    tUp = setTimeout(function () { if (up) return; if (tries < 3) load(); else giveUp(); }, tries > 1 ? 20000 : 15000);
+  };
+  var armReady = function () { clearTimeout(tReady); tReady = setTimeout(function () { if (ready) return; if (tries < 2) load(); else hideSplash(); }, 40000); };
+  window.vhRetry = function () { tries = 0; load(); };
+  window.addEventListener('message', function (ev) {
+    if (!/\.googleusercontent\.com$/.test(String(ev.origin).replace(/^https:\/\//, '.'))) return;
+    var t = ev.data && ev.data.t;
+    if (t === 'vh-up') { if (!up) { up = Date.now(); clearTimeout(tUp); armReady(); setTimeout(hideSplash, 250); } }
+    else if (t === 'vh-ready') { ready = Date.now(); up = up || ready; clearTimeout(tUp); clearTimeout(tReady); hideSplash(); }
+    else if (t === 'vh-alive') { alive = Date.now(); if (ev.data.ready) ready = ready || alive; }
+  });
+  load();
   /* iPhone: after a file viewer or another app, touch scrolling in the app frame can freeze – re-lay out the frame on return (relayout) */
   var relay = function () { var w = f.style.width; f.style.width = 'calc(100% - 1px)'; void f.offsetWidth; requestAnimationFrame(function () { f.style.width = w; }); };
-  /* Watchdog: when the app comes back from the background, make sure it is still alive. If it does not answer
-     within 4 s (frozen or killed by the phone), or it was away for more than 45 minutes, reload it quietly behind the splash. */
-  var hiddenAt = 0, alive = 0, checking = false;
-  var reloadApp = function () { sp.style.display = ''; sp.style.opacity = '1'; f.src = EXEC + '?' + keep + '&r=' + Date.now(); setTimeout(function () { sp.style.opacity = '0'; setTimeout(function () { sp.style.display = 'none'; }, 400); }, 8000); };
+  /* Coming back from the background: if the app does not answer within 5 s, or it was away for more than 45 minutes, reload it behind the splash.
+     Never while it is still opening. */
   var askAlive = function () { try { var w = f.contentWindow; for (var i = 0; i < w.frames.length; i++) { try { w.frames[i].postMessage({ t: 'vh-alive?' }, '*'); for (var j = 0; j < w.frames[i].frames.length; j++) w.frames[i].frames[j].postMessage({ t: 'vh-alive?' }, '*'); } catch (e) {} } } catch (e) {} };
-  window.addEventListener('message', function (ev) { if (ev.data && ev.data.t === 'vh-alive' && /\.googleusercontent\.com$/.test(String(ev.origin).replace(/^https:\/\//, '.'))) alive = Date.now(); });
   var back = function () {
     if (checking) return; var away = hiddenAt ? Date.now() - hiddenAt : 0; hiddenAt = 0;
-    if (away > 45 * 60000) { reloadApp(); return; }
-    setTimeout(relay, 200); checking = true; var t0 = Date.now(); askAlive();
-    setTimeout(function () { checking = false; if (alive < t0) reloadApp(); }, 4000);
+    if (!up) { if (sp.style.display === 'none') load(); return; }
+    if (away > 45 * 60000) { tries = 0; load(); return; }
+    setTimeout(relay, 200); checking = true; var t0 = Date.now(); askAlive(); setTimeout(askAlive, 1500);
+    setTimeout(function () { checking = false; if (alive < t0) { tries = 0; load(); } }, 5000);
   };
   document.addEventListener('visibilitychange', function () { if (document.hidden) hiddenAt = Date.now(); else back(); });
   addEventListener('pageshow', function (e) { if (e.persisted) back(); });
