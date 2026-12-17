@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 html,body{margin:0;height:100%;background:#0A0F24;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#app{position:fixed;top:env(safe-area-inset-top);bottom:max(0px,calc(env(safe-area-inset-bottom) - 18px));left:env(safe-area-inset-left);right:env(safe-area-inset-right);width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));height:auto;border:0;display:block;background:#0b1030}
+#app{position:fixed;top:env(safe-area-inset-top);left:env(safe-area-inset-left);right:env(safe-area-inset-right);width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));height:calc(100% - env(safe-area-inset-top) - max(0px,calc(env(safe-area-inset-bottom) - 18px)));height:calc(100dvh - env(safe-area-inset-top) - max(0px,calc(env(safe-area-inset-bottom) - 18px)));border:0;display:block;background:#0b1030}
 html,body{background:#0E1532}
 #vimg{position:fixed;inset:0;z-index:50;background:rgba(3,6,20,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 14px);font-family:Nunito,system-ui,sans-serif;color:#F1F4FF}
 #vimg img{max-width:100%;max-height:66vh;border-radius:14px;-webkit-touch-callout:default}
