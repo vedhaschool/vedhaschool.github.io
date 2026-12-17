@@ -57,6 +57,10 @@ html,body{margin:0;height:100%;background:#0A0F24;overflow:hidden;font-family:sy
   f.addEventListener('load', function () { setTimeout(function () { sp.style.opacity = '0'; setTimeout(function () { sp.style.display = 'none'; }, 400); }, 900); });
   f.src = EXEC + '?' + keep;
   setTimeout(function () { sp.style.opacity = '0'; setTimeout(function () { sp.style.display = 'none'; }, 400); }, 8000);
+  /* iPhone: after a file viewer or another app, touch scrolling in the app frame can freeze – re-lay out the frame on return (relayout) */
+  var relay = function () { var w = f.style.width; f.style.width = 'calc(100% - 1px)'; void f.offsetWidth; requestAnimationFrame(function () { f.style.width = w; }); };
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(relay, 200); });
+  addEventListener('pageshow', function () { setTimeout(relay, 200); }); addEventListener('focus', function () { setTimeout(relay, 200); });
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
 })();
 
