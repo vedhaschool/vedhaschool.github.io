@@ -21,11 +21,19 @@ html,body{margin:0;height:100%;background:#0A0F24;overflow:hidden;font-family:sy
 #msg{display:none;max-width:320px;text-align:center;font-size:15px;line-height:1.5;padding:0 20px}
 #splash{background:#0A0F24!important;gap:18px!important}#splash .bx{position:relative;width:210px;height:210px;display:flex;align-items:center;justify-content:center}#splash .bx svg{position:absolute;inset:0;animation:bspin 2.4s linear infinite}#splash .bx img{width:104px!important;height:104px!important;padding:14px!important;border:0!important;background:#fff;border-radius:50%;animation:bglow 1.8s ease-in-out infinite,bbob 2.4s ease-in-out infinite}#splash .bn{font:800 30px Nunito,system-ui,sans-serif;letter-spacing:.3px;color:#F1F4FF}#splash .bn span{color:#00E5FF}#splash .bt{position:relative;height:28px;width:100%;text-align:center;font:700 18px Nunito,system-ui,sans-serif;color:#AEB6D9}#splash .bt span{position:absolute;left:0;right:0;opacity:0;animation:bfade 6s infinite}#splash .bt span:nth-child(2){animation-delay:2s}#splash .bt span:nth-child(3){animation-delay:4s}#splash .bd{display:flex;gap:6px}#splash .bd i{width:9px;height:9px;border-radius:50%;background:#00E5FF;animation:bdot 1.2s infinite}#splash .bd i:nth-child(2){animation-delay:.2s}#splash .bd i:nth-child(3){animation-delay:.4s}@keyframes bspin{to{transform:rotate(360deg)}}@keyframes bglow{0%,100%{box-shadow:0 0 0 0 rgba(0,229,255,.55)}50%{box-shadow:0 0 0 14px rgba(0,229,255,0)}}@keyframes bbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}@keyframes bfade{0%{opacity:0;transform:translateY(6px)}5%,28%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-6px)}}@keyframes bdot{0%,100%{opacity:.25}50%{opacity:1}}@media (prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .bt span:first-child{opacity:1}}
 #msg{display:none}
+#pa{display:none}
+@media print{html,body{height:auto!important;overflow:visible!important;background:#fff!important}#app,#splash{display:none!important}#pa{display:block!important}}
+#pa{font-family:Arial,Helvetica,sans-serif;color:#111;font-size:11px}#pa h1{font-size:18px;margin:0}#pa h2{font-size:14px;margin:2px 0 10px;font-weight:normal}
+#pa table{width:100%;border-collapse:collapse}#pa th,#pa td{border:1px solid #999;padding:5px 6px;text-align:right}#pa th{background:#e8eef6;font-size:10px}
+#pa .l{text-align:left}#pa tfoot td{font-weight:bold;background:#f3f3f3}#pa td.b{font-weight:bold}#pa .w{margin:0 0 8px;padding:6px;border:1px solid #c90;background:#fff6dd;font-size:10px}
+#pa .n{margin-top:8px;font-size:9.5px;color:#444}#pa .s{margin-top:46px;display:flex;justify-content:space-between;font-size:11px}
+#pa,#pa *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 </style>
 </head>
 <body>
 <iframe id="app" title="VedhaOne" allow="geolocation; clipboard-write; autoplay; fullscreen"></iframe>
 <div id="splash"><div class="bx"><svg width="210" height="210" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="66" fill="none" stroke="#1d2550" stroke-width="6"/><circle cx="75" cy="75" r="66" fill="none" stroke="#00E5FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="120 300"/><circle cx="141" cy="75" r="6" fill="#FFB23A"/></svg><img src="apple-touch-icon.png" alt=""></div><div class="bn">Vedha<span>One</span></div><div class="bt" id="bt"><span>Opening VedhaOne…</span><span>Getting your day ready…</span><span>Almost ready</span></div><div class="bd"><i></i><i></i><i></i></div><div id="msg">Please open your own VedhaOne link once (the one Mr. Vinoth (Admin) sent you). After that, this icon opens your app.</div></div>
+<div id="pa"></div><style id="pg"></style>
 <script>
 (function () {
   /* iPhone/iPad: no manifest, so 'Add to Home Screen' keeps this person's own link. Other devices: manifest for Install app. */
@@ -50,6 +58,32 @@ html,body{margin:0;height:100%;background:#0A0F24;overflow:hidden;font-family:sy
   f.src = EXEC + '?' + keep;
   setTimeout(function () { sp.style.opacity = '0'; setTimeout(function () { sp.style.display = 'none'; }, 400); }, 8000);
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
+})();
+
+/* Printing: the app asks this page to print a clean sheet (only this outer page can print). Data only, no HTML. */
+(function () {
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = String(x); return e; }
+  window.addEventListener('message', function (ev) {
+    if (!/\.googleusercontent\.com$/.test(String(ev.origin).replace(/^https:\/\//, '.'))) return;
+    var d = ev.data || {};
+    if (d.t === 'vh-ping') { try { ev.source.postMessage({ t: 'vh-pong' }, ev.origin); } catch (e) {} return; }
+    if (d.t !== 'vh-print') return;
+    var pa = document.getElementById('pa'); pa.textContent = '';
+    pa.appendChild(el('h1', '', d.title)); pa.appendChild(el('h2', '', d.sub));
+    if (d.warn) pa.appendChild(el('div', 'w', d.warn));
+    var tb = el('table'), th = el('thead'), tr = el('tr');
+    (d.head || []).forEach(function (h, i) { tr.appendChild(el('th', (d.left || []).indexOf(i) >= 0 ? 'l' : '', h)); }); th.appendChild(tr); tb.appendChild(th);
+    var bd = el('tbody');
+    (d.rows || []).forEach(function (r) { var x = el('tr'); r.forEach(function (c, i) { x.appendChild(el('td', ((d.left || []).indexOf(i) >= 0 ? 'l' : '') + (i === r.length - 1 ? ' b' : ''), c)); }); bd.appendChild(x); });
+    tb.appendChild(bd);
+    if (d.foot) { var tf = el('tfoot'), y = el('tr'); d.foot.forEach(function (c, i) { y.appendChild(el('td', (d.left || []).indexOf(i) >= 0 ? 'l' : '', c)); }); tf.appendChild(y); tb.appendChild(tf); }
+    pa.appendChild(tb);
+    if (d.note) pa.appendChild(el('div', 'n', d.note));
+    if (d.sigL || d.sigR) { var s = el('div', 's'); s.appendChild(el('span', '', d.sigL || '')); s.appendChild(el('span', '', d.sigR || '')); pa.appendChild(s); }
+    document.getElementById('pg').textContent = '@page{size:A4 ' + (d.land ? 'landscape' : 'portrait') + ';margin:12mm}';
+    var t0 = document.title; if (d.file) document.title = d.file;
+    setTimeout(function () { window.print(); setTimeout(function () { document.title = t0; }, 1500); }, 150);
+  });
 })();
 </script>
 </body>
