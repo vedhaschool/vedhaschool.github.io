@@ -9,7 +9,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="VedhaOne">
-<link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
@@ -26,6 +25,11 @@ html,body{margin:0;height:100%;background:#0b1030;overflow:hidden;font-family:sy
 <iframe id="app" title="VedhaOne" allow="geolocation; clipboard-write; autoplay; fullscreen"></iframe>
 <div id="splash"><img src="icon-192.png" alt=""><b>VedhaOne</b><span id="sub">Vedha Nursery &amp; Primary School</span><div id="msg">Please open your own VedhaOne link once (the one Mr. Vinoth (Admin) sent you). After that, this icon opens your app.</div></div>
 <script>
+(function () {
+  /* iPhone/iPad: no manifest, so 'Add to Home Screen' keeps this person's own link. Other devices: manifest for Install app. */
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (!ios) { var ml = document.createElement('link'); ml.rel = 'manifest'; ml.href = 'manifest.json'; document.head.appendChild(ml); }
+})();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbzVzAYTRTpgT6KvfKbdXF9fVvMJ3CyCfQ2j8KQudaxLfqbmwUU-saI6M8l4w01DAmQM/exec';
   var NAMES = { admin: 'VedhaOne Admin', admindesk: 'VedhaOne Admin', corr: 'VedhaOne', feedesk: 'VedhaOne Fees', tv: 'Vedha Live', home: 'VedhaOne' };
