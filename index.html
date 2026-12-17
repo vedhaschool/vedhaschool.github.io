@@ -15,7 +15,13 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 html,body{margin:0;height:100%;background:#0A0F24;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#app{position:fixed;top:env(safe-area-inset-top);bottom:0;left:env(safe-area-inset-left);right:env(safe-area-inset-right);width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));height:calc(100% - env(safe-area-inset-top));border:0;display:block;background:#0b1030}
+#app{position:fixed;top:env(safe-area-inset-top);bottom:max(0px,calc(env(safe-area-inset-bottom) - 18px));left:env(safe-area-inset-left);right:env(safe-area-inset-right);width:calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right));height:auto;border:0;display:block;background:#0b1030}
+html,body{background:#0E1532}
+#vimg{position:fixed;inset:0;z-index:50;background:rgba(3,6,20,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 14px);font-family:Nunito,system-ui,sans-serif;color:#F1F4FF}
+#vimg img{max-width:100%;max-height:66vh;border-radius:14px;-webkit-touch-callout:default}
+#vimg .r{display:flex;gap:10px;width:100%;max-width:420px}
+#vimg button{flex:1;border:0;border-radius:14px;padding:14px;font:800 17px Nunito,system-ui,sans-serif}
+#vimg .s{background:#25D366;color:#05301A}#vimg .c{background:#00E5FF;color:#04121F}#vimg p{margin:0;font:800 15px Nunito,system-ui,sans-serif;text-align:center;color:#AEB6D9}
 #splash{position:fixed;left:0;right:0;bottom:0;top:env(safe-area-inset-top);z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0A0F24;color:#F1F4FF;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:16px}
 #splash img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:50%;padding:10px;border:3px solid #00E5FF;box-sizing:content-box}
 #msg{display:none;max-width:320px;text-align:center;font-size:15px;line-height:1.5;padding:0 20px}
@@ -31,6 +37,7 @@ html,body{margin:0;height:100%;background:#0A0F24;overflow:hidden;font-family:sy
 </style>
 </head>
 <body>
+<div id="vimg"><img id="vimgI" alt="Poster"><p id="vimgT">Tap Share, then choose WhatsApp (or Save Image)</p><div class="r"><button class="s" id="vimgS">Share / Save</button><button class="c" id="vimgC">Close</button></div></div>
 <iframe id="app" title="VedhaOne" allow="geolocation; clipboard-write; autoplay; fullscreen"></iframe>
 <div id="splash"><div class="bx"><svg width="210" height="210" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="66" fill="none" stroke="#1d2550" stroke-width="6"/><circle cx="75" cy="75" r="66" fill="none" stroke="#00E5FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="120 300"/><circle cx="141" cy="75" r="6" fill="#FFB23A"/></svg><img src="apple-touch-icon.png" alt=""></div><div class="bn">Vedha<span>One</span></div><div class="bt" id="bt"><span>Opening VedhaOne…</span><span>Getting your day ready…</span><span>Almost ready</span></div><div class="bd"><i></i><i></i><i></i></div><div id="lnMsg" style="display:none;max-width:300px;text-align:center;font:700 15px Nunito,system-ui,sans-serif;color:#AEB6D9;padding:0 16px"></div><button id="lnRetry" onclick="window.vhRetry&&window.vhRetry()" style="display:none;border:0;border-radius:14px;padding:12px 22px;font:900 16px Nunito,system-ui,sans-serif;background:#00E5FF;color:#04121F">Try again</button><div id="msg">Please open your own VedhaOne link once (the one Mr. Vinoth (Admin) sent you). After that, this icon opens your app.</div></div>
 <div id="pa"></div><style id="pg"></style>
@@ -117,6 +124,26 @@ html,body{margin:0;height:100%;background:#0A0F24;overflow:hidden;font-family:sy
     var t0 = document.title; if (d.file) document.title = d.file;
     setTimeout(function () { window.print(); setTimeout(function () { document.title = t0; }, 1500); }, 150);
   });
+})();
+</script>
+<script>
+/* Pictures from the app (posters): only this outer page can open the phone's share sheet */
+(function () {
+  var box = document.getElementById('vimg'), im = document.getElementById('vimgI'), cur = null;
+  window.addEventListener('message', function (ev) {
+    if (!/\.googleusercontent\.com$/.test(String(ev.origin).replace(/^https:\/\//, '.'))) return;
+    var d = ev.data || {}; if (d.t !== 'vh-img' || !/^data:image\/(png|jpeg);base64,/.test(String(d.src || ''))) return;
+    cur = d; im.src = d.src; box.style.display = 'flex';
+  });
+  document.getElementById('vimgC').onclick = function () { box.style.display = 'none'; im.src = ''; cur = null; };
+  document.getElementById('vimgS').onclick = function () {
+    if (!cur) return;
+    fetch(cur.src).then(function (r) { return r.blob(); }).then(function (b) {
+      var f = new File([b], cur.name || 'Vedha poster.png', { type: b.type || 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: cur.text || '' }).catch(function () {}); return; }
+      var a = document.createElement('a'); a.href = cur.src; a.download = cur.name || 'Vedha poster.png'; document.body.appendChild(a); a.click(); a.remove();
+    });
+  };
 })();
 </script>
 </body>
