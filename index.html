@@ -45,7 +45,7 @@ html,body{margin:0;height:100%;background:#0A0F24;overflow:hidden;font-family:sy
   var NAMES = { admin: 'VedhaOne Admin', admindesk: 'VedhaOne Admin', corr: 'VedhaOne', feedesk: 'VedhaOne Fees', tv: 'Vedha Live', home: 'VedhaOne' };
   var OPEN = { admin: 'Opening VedhaOne Admin…', admindesk: 'Opening VedhaOne Admin…', feedesk: 'Opening the VedhaOne fee desk…' };
   var q = location.search.replace(/^\?/, '');
-  var keep = q.split('&').filter(function (p) { return /^(view|k|id)=/.test(p); }).join('&');
+  var keep = q.split('&').filter(function (p) { return /^(view|k|id|pv)=/.test(p); }).join('&');
   try { if (keep) localStorage.setItem('v1link', keep); else keep = localStorage.getItem('v1link') || ''; } catch (e) {}
   var sp = document.getElementById('splash');
   if (!keep) { document.getElementById('msg').style.display = 'block'; document.getElementById('bt').style.display = 'none'; return; }
@@ -59,8 +59,20 @@ html,body{margin:0;height:100%;background:#0A0F24;overflow:hidden;font-family:sy
   setTimeout(function () { sp.style.opacity = '0'; setTimeout(function () { sp.style.display = 'none'; }, 400); }, 8000);
   /* iPhone: after a file viewer or another app, touch scrolling in the app frame can freeze – re-lay out the frame on return (relayout) */
   var relay = function () { var w = f.style.width; f.style.width = 'calc(100% - 1px)'; void f.offsetWidth; requestAnimationFrame(function () { f.style.width = w; }); };
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(relay, 200); });
-  addEventListener('pageshow', function () { setTimeout(relay, 200); }); addEventListener('focus', function () { setTimeout(relay, 200); });
+  /* Watchdog: when the app comes back from the background, make sure it is still alive. If it does not answer
+     within 4 s (frozen or killed by the phone), or it was away for more than 45 minutes, reload it quietly behind the splash. */
+  var hiddenAt = 0, alive = 0, checking = false;
+  var reloadApp = function () { sp.style.display = ''; sp.style.opacity = '1'; f.src = EXEC + '?' + keep + '&r=' + Date.now(); setTimeout(function () { sp.style.opacity = '0'; setTimeout(function () { sp.style.display = 'none'; }, 400); }, 8000); };
+  var askAlive = function () { try { var w = f.contentWindow; for (var i = 0; i < w.frames.length; i++) { try { w.frames[i].postMessage({ t: 'vh-alive?' }, '*'); for (var j = 0; j < w.frames[i].frames.length; j++) w.frames[i].frames[j].postMessage({ t: 'vh-alive?' }, '*'); } catch (e) {} } } catch (e) {} };
+  window.addEventListener('message', function (ev) { if (ev.data && ev.data.t === 'vh-alive' && /\.googleusercontent\.com$/.test(String(ev.origin).replace(/^https:\/\//, '.'))) alive = Date.now(); });
+  var back = function () {
+    if (checking) return; var away = hiddenAt ? Date.now() - hiddenAt : 0; hiddenAt = 0;
+    if (away > 45 * 60000) { reloadApp(); return; }
+    setTimeout(relay, 200); checking = true; var t0 = Date.now(); askAlive();
+    setTimeout(function () { checking = false; if (alive < t0) reloadApp(); }, 4000);
+  };
+  document.addEventListener('visibilitychange', function () { if (document.hidden) hiddenAt = Date.now(); else back(); });
+  addEventListener('pageshow', function (e) { if (e.persisted) back(); });
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
 })();
 
