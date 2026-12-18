@@ -149,6 +149,54 @@ html,body{background:#0E1532}
 })();
 </script>
 <script>
+/* Office desktop: save fee PDFs straight into a folder each user picks once (Chrome / Edge on Windows or Mac).
+   The app asks "vh-askcaps"; only this outer page may open the folder picker. Folders are kept per user on this computer. */
+(function () {
+  var OK = /\.googleusercontent\.com$/, can = !!window.showDirectoryPicker && !/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+  var db = function (fn) { var r = indexedDB.open('vhsave', 1); r.onupgradeneeded = function () { r.result.createObjectStore('dirs'); }; r.onsuccess = function () { fn(r.result); }; r.onerror = function () { fn(null); }; };
+  var getH = function (u, cb) { db(function (d) { if (!d) return cb(null); var q = d.transaction('dirs').objectStore('dirs').get(u); q.onsuccess = function () { cb(q.result || null); }; q.onerror = function () { cb(null); }; }); };
+  var putH = function (u, h) { db(function (d) { if (d) d.transaction('dirs', 'readwrite').objectStore('dirs').put(h, u); }); };
+  var bar = document.createElement('div'); bar.id = 'vsave';
+  bar.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:60;width:min(440px,calc(100% - 36px));box-sizing:border-box;background:#121A3D;color:#F1F4FF;border:2px solid #22C58B;border-radius:16px;padding:12px 14px;font:700 14px Nunito,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none';
+  document.body.appendChild(bar);
+  var hide = null;
+  var esc = function (t) { return String(t || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var btn = function (id, t, main) { return '<button id="' + id + '" style="border:' + (main ? '0' : '2px solid #5A6390') + ';background:' + (main ? '#22C58B' : 'transparent') + ';color:' + (main ? '#04241C' : '#F1F4FF') + ';border-radius:10px;padding:8px 12px;font:800 13.5px Nunito,sans-serif;cursor:pointer">' + t + '</button>'; };
+  var show = function (html, ms) { clearTimeout(hide); bar.innerHTML = html; bar.style.display = 'block'; if (ms) hide = setTimeout(function () { bar.style.display = 'none'; }, ms); };
+  var plainDl = function (d) { var a = document.createElement('a'); a.href = d.src; a.download = d.name || 'Vedha.pdf'; document.body.appendChild(a); a.click(); a.remove(); };
+  var write = function (h, d) {
+    var go = function (dir, parts) { if (!parts.length) return dir.getFileHandle(d.name || 'Vedha.pdf', { create: true }); return dir.getDirectoryHandle(parts[0], { create: true }).then(function (x) { return go(x, parts.slice(1)); }); };
+    return fetch(d.src).then(function (r) { return r.blob(); }).then(function (b) { return go(h, (d.sub || []).filter(Boolean)).then(function (fh) { return fh.createWritable().then(function (w) { return w.write(b).then(function () { return w.close(); }); }); }); });
+  };
+  var done = function (h, d) { show('✓ Saved in <b>' + esc(h.name) + '</b>' + (d.sub && d.sub.length ? ' › ' + esc(d.sub.join(' › ')) : '') + '<div style="font-weight:600;opacity:.75;margin-top:3px;word-break:break-all">' + esc(d.name) + '</div>', 5000); };
+  var fail = function (d) { show('Could not save in the folder. It went to Downloads instead.', 6000); plainDl(d); };
+  var choose = function (d) {
+    window.showDirectoryPicker({ id: 'vhfees', mode: 'readwrite', startIn: 'documents' }).then(function (h) { putH(d.user, h); return write(h, d).then(function () { done(h, d); }); })
+      .catch(function (e) { if (e && e.name === 'AbortError') { bar.style.display = 'none'; return; } fail(d); });
+  };
+  var ask = function (h, d) {
+    show('📄 ' + esc(d.name) + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' + (h ? btn('vsS', '💾 Save in ' + esc(h.name), true) + btn('vsC', 'Change folder') : btn('vsC', '📁 Choose a folder for ' + esc(d.user), true)) + btn('vsD', 'Downloads') + btn('vsX', '✕') + '</div>');
+    var g = function (i) { return document.getElementById(i); };
+    if (g('vsS')) g('vsS').onclick = function () { h.requestPermission({ mode: 'readwrite' }).then(function (p) { if (p !== 'granted') return fail(d); write(h, d).then(function () { done(h, d); }).catch(function () { fail(d); }); }); };
+    g('vsC').onclick = function () { choose(d); };
+    g('vsD').onclick = function () { bar.style.display = 'none'; plainDl(d); };
+    g('vsX').onclick = function () { bar.style.display = 'none'; };
+  };
+  addEventListener('message', function (ev) {
+    if (!OK.test(String(ev.origin).replace(/^https:\/\//, '.'))) return;
+    var d = ev.data || {};
+    if (d.t === 'vh-askcaps') { try { ev.source.postMessage({ t: 'vh-caps', save: can }, ev.origin); } catch (e) {} return; }
+    if (d.t !== 'vh-save' || !/^data:application\/pdf;base64,/.test(String(d.src || ''))) return;
+    d.name = String(d.name || 'Vedha.pdf').replace(/[\\/:*?"<>|]/g, ' '); d.user = String(d.user || 'VedhaOne').slice(0, 40); d.sub = (d.sub || []).map(function (x) { return String(x).replace(/[\\/:*?"<>|.]/g, ' ').trim(); }).slice(0, 3);
+    if (!can) { plainDl(d); return; }
+    getH(d.user, function (h) {
+      if (!h) return ask(null, d);
+      h.queryPermission({ mode: 'readwrite' }).then(function (p) { if (p === 'granted') write(h, d).then(function () { done(h, d); }).catch(function () { ask(h, d); }); else ask(h, d); }).catch(function () { ask(h, d); });
+    });
+  });
+})();
+</script>
+<script>
 /* iPhone home-screen app: iOS keeps the last strip of the screen (under the bottom bar) outside the page,
    so that strip takes the colour of the app's bottom bar and looks like part of it. */
 (function () {
