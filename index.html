@@ -158,13 +158,17 @@ html,body{background:#0E1532}
   document.body.appendChild(box);
   var show = function () {
     var cs = getComputedStyle(probe), w = document.getElementById('appw'), r = w ? w.getBoundingClientRect() : { top: 0, height: 0 };
-    box.textContent = 'Size check (please screenshot): screen ' + screen.width + 'x' + screen.height + ' · window ' + innerWidth + 'x' + innerHeight + ' · vv ' + (window.visualViewport ? Math.round(visualViewport.height) : '-') +
+    box.textContent = 'TEST 2 · screenshot after the app opens: screen ' + screen.width + 'x' + screen.height + ' · window ' + innerWidth + 'x' + innerHeight + ' · vv ' + (window.visualViewport ? Math.round(visualViewport.height) : '-') +
       ' · insets ' + cs.paddingTop + ' / ' + cs.paddingBottom + ' · box ' + Math.round(r.top) + '+' + Math.round(r.height) + ' · app ' + (app.ih || '?') + '/' + (app.ch || '?') + '/' + (app.vh || '?') + ' · bar ' + (app.nav || '?');
   };
   addEventListener('message', function (ev) { var d = ev.data || {}; if (!/\.googleusercontent\.com$/.test(String(ev.origin).replace(/^https:\/\//, '.'))) return;
     if (d.t === 'vh-dbg') { app = d; show(); }
-    if (d.t === 'vh-askh') { try { ev.source.postMessage({ t: 'vh-h', h: 0 }, ev.origin); } catch (e) {} } });
-  show(); var n = 0, iv = setInterval(function () { show(); if (++n > 20) { clearInterval(iv); box.remove(); } }, 1000);
+    if (d.t === 'vh-askh') { var w0 = document.getElementById('appw'); try { ev.source.postMessage({ t: 'vh-h', h: Math.round(w0.getBoundingClientRect().height) }, ev.origin); } catch (e) {} } });
+  /* TEST: stretch the app box to the real screen, then report what the app sees */
+  var fit = function () { var cs = getComputedStyle(probe), top = parseFloat(cs.paddingTop) || 0, bot = parseFloat(cs.paddingBottom) || 0, H = Math.max(screen.width, screen.height);
+    if (!H || window.innerHeight >= H - 2) return; document.documentElement.style.height = H + 'px'; document.body.style.height = H + 'px';
+    var w = document.getElementById('appw'); if (w) { w.style.bottom = 'auto'; w.style.height = (H - top - Math.max(0, bot - 18)) + 'px'; } };
+  fit(); show(); var n = 0, iv = setInterval(function () { show(); if (++n > 60) { clearInterval(iv); box.remove(); } }, 1000);
 })();
 </script>
 </body>
