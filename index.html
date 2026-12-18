@@ -148,23 +148,23 @@ html,body{background:#0E1532}
 })();
 </script>
 <script>
-/* iPhone home-screen app: iOS reports a screen about one status-bar shorter than it is, which left an empty strip
-   at the bottom. Size the app box from the real screen height instead. */
+/* iPhone home-screen app: no resizing for now (it hid the bottom bar). Measure the real sizes for 20 seconds after opening,
+   so the bottom space can be fixed from real numbers. */
 (function () {
   if (!(window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) || !/iPhone|iPad|iPod/.test(navigator.userAgent)) return;
   var probe = document.createElement('div'); probe.style.cssText = 'position:fixed;left:0;top:0;width:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)'; document.documentElement.appendChild(probe);
-  var fit = function () {
-    var cs = getComputedStyle(probe), top = parseFloat(cs.paddingTop) || 0, bot = parseFloat(cs.paddingBottom) || 0;
-    var land = Math.abs(window.orientation || 0) === 90, H = land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
-    if (!H || window.innerHeight >= H - 2) return; /* nothing to fix */
-    var b = Math.max(0, bot - 18), h = H - top - b;
-    document.documentElement.style.height = H + 'px'; document.body.style.height = H + 'px';
-    var w = document.getElementById('appw'); if (w) { w.style.bottom = 'auto'; w.style.height = h + 'px'; }
-    var sp = document.getElementById('splash'); if (sp) { sp.style.bottom = 'auto'; sp.style.height = (H - top) + 'px'; }
+  var app = {}, box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 64px);z-index:99;background:#FFE14D;color:#000;font:700 13px/1.4 system-ui,sans-serif;padding:8px 10px;border-radius:10px;pointer-events:none';
+  document.body.appendChild(box);
+  var show = function () {
+    var cs = getComputedStyle(probe), w = document.getElementById('appw'), r = w ? w.getBoundingClientRect() : { top: 0, height: 0 };
+    box.textContent = 'Size check (please screenshot): screen ' + screen.width + 'x' + screen.height + ' · window ' + innerWidth + 'x' + innerHeight + ' · vv ' + (window.visualViewport ? Math.round(visualViewport.height) : '-') +
+      ' · insets ' + cs.paddingTop + ' / ' + cs.paddingBottom + ' · box ' + Math.round(r.top) + '+' + Math.round(r.height) + ' · app ' + (app.ih || '?') + '/' + (app.ch || '?') + '/' + (app.vh || '?') + ' · bar ' + (app.nav || '?');
   };
-  addEventListener('message', function (ev) { var d = ev.data || {}; if (d.t !== 'vh-askh' || !/\.googleusercontent\.com$/.test(String(ev.origin).replace(/^https:\/\//, '.'))) return;
-    var w = document.getElementById('appw'); try { ev.source.postMessage({ t: 'vh-h', h: Math.round(w.getBoundingClientRect().height) }, ev.origin); } catch (e) {} });
-  fit(); addEventListener('resize', fit); addEventListener('orientationchange', function () { setTimeout(fit, 300); }); setTimeout(fit, 500); setTimeout(fit, 1500);
+  addEventListener('message', function (ev) { var d = ev.data || {}; if (!/\.googleusercontent\.com$/.test(String(ev.origin).replace(/^https:\/\//, '.'))) return;
+    if (d.t === 'vh-dbg') { app = d; show(); }
+    if (d.t === 'vh-askh') { try { ev.source.postMessage({ t: 'vh-h', h: 0 }, ev.origin); } catch (e) {} } });
+  show(); var n = 0, iv = setInterval(function () { show(); if (++n > 20) { clearInterval(iv); box.remove(); } }, 1000);
 })();
 </script>
 </body>
