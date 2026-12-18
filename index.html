@@ -155,5 +155,21 @@ html,body{background:#0E1532}
     if (/^(rgb|rgba|#)[\d\s,.()a-fA-F#%]*$/.test(String(d.c || ''))) { document.documentElement.style.background = d.c; document.body.style.background = d.c; } });
 })();
 </script>
+<script>
+/* TEST (a few minutes): stretch the app to the real iPhone screen and show the sizes */
+(function () {
+  if (!(window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) || !/iPhone|iPad|iPod/.test(navigator.userAgent)) return;
+  var probe = document.createElement('div'); probe.style.cssText = 'position:fixed;left:0;top:0;width:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)'; document.documentElement.appendChild(probe);
+  var w = document.getElementById('appw'), app = {}, box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 64px);z-index:99;background:#FFE14D;color:#000;font:700 13px/1.4 system-ui,sans-serif;padding:8px 10px;border-radius:10px;pointer-events:none';
+  document.body.appendChild(box);
+  var fit = function () { var cs = getComputedStyle(probe), top = parseFloat(cs.paddingTop) || 0, H = Math.max(screen.width, screen.height); if (!H || innerHeight >= H - 2) return;
+    document.documentElement.style.height = H + 'px'; document.body.style.height = H + 'px'; w.style.bottom = 'auto'; w.style.height = (H - top) + 'px'; };
+  var show = function () { var r = w.getBoundingClientRect(); box.textContent = 'TEST 3 · screenshot when Today shows: screen ' + screen.height + ' · window ' + innerHeight + ' · box ' + Math.round(r.top) + '+' + Math.round(r.height) + ' · app ih ' + (app.ih || '?') + ' · vh ' + (app.vh || '?') + ' · lh ' + (app.lh || '?') + ' · bar ' + (app.nav || '?'); };
+  addEventListener('message', function (ev) { var d = ev.data || {}; if (!/\.googleusercontent\.com$/.test(String(ev.origin).replace(/^https:\/\//, '.'))) return;
+    if (d.t === 'vh-dbg') { app = d; show(); } if (d.t === 'vh-askh') { try { ev.source.postMessage({ t: 'vh-h', h: Math.round(w.getBoundingClientRect().height) }, ev.origin); } catch (e) {} } });
+  fit(); show(); var n = 0, iv = setInterval(function () { show(); if (++n > 90) { clearInterval(iv); box.remove(); } }, 1000);
+})();
+</script>
 </body>
 </html>
