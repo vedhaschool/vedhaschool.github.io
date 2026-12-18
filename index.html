@@ -162,6 +162,8 @@ html,body{background:#0E1532}
     var w = document.getElementById('appw'); if (w) { w.style.bottom = 'auto'; w.style.height = h + 'px'; }
     var sp = document.getElementById('splash'); if (sp) { sp.style.bottom = 'auto'; sp.style.height = (H - top) + 'px'; }
   };
+  addEventListener('message', function (ev) { var d = ev.data || {}; if (d.t !== 'vh-askh' || !/\.googleusercontent\.com$/.test(String(ev.origin).replace(/^https:\/\//, '.'))) return;
+    var w = document.getElementById('appw'); try { ev.source.postMessage({ t: 'vh-h', h: Math.round(w.getBoundingClientRect().height) }, ev.origin); } catch (e) {} });
   fit(); addEventListener('resize', fit); addEventListener('orientationchange', function () { setTimeout(fit, 300); }); setTimeout(fit, 500); setTimeout(fit, 1500);
 })();
 </script>
