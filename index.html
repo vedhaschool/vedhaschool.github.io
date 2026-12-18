@@ -133,14 +133,15 @@ html,body{background:#0E1532}
   var box = document.getElementById('vimg'), im = document.getElementById('vimgI'), cur = null;
   window.addEventListener('message', function (ev) {
     if (!/\.googleusercontent\.com$/.test(String(ev.origin).replace(/^https:\/\//, '.'))) return;
-    var d = ev.data || {}; if (d.t !== 'vh-img' || !/^data:image\/(png|jpeg);base64,/.test(String(d.src || ''))) return;
-    cur = d; im.src = d.src; box.style.display = 'flex';
+    var d = ev.data || {}; var isImg = d.t === 'vh-img' && /^data:image\/(png|jpeg);base64,/.test(String(d.src || '')), isPdf = d.t === 'vh-file' && /^data:application\/pdf;base64,/.test(String(d.src || ''));
+    if (!isImg && !isPdf) return;
+    cur = d; if (isImg) { im.style.display = ''; im.src = d.src; document.getElementById('vimgT').textContent = 'Tap Share, then choose WhatsApp (or Save Image)'; } else { im.style.display = 'none'; im.src = ''; document.getElementById('vimgT').textContent = '📄 ' + String(d.name || 'Document.pdf') + ' — tap Share / Save, then WhatsApp or Save to Files'; } box.style.display = 'flex';
   });
   document.getElementById('vimgC').onclick = function () { box.style.display = 'none'; im.src = ''; cur = null; };
   document.getElementById('vimgS').onclick = function () {
     if (!cur) return;
     fetch(cur.src).then(function (r) { return r.blob(); }).then(function (b) {
-      var f = new File([b], cur.name || 'Vedha poster.png', { type: b.type || 'image/png' });
+      var f = new File([b], cur.name || 'Vedha poster.png', { type: b.type || (cur.t === 'vh-file' ? 'application/pdf' : 'image/png') });
       if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: cur.text || '' }).catch(function () {}); return; }
       var a = document.createElement('a'); a.href = cur.src; a.download = cur.name || 'Vedha poster.png'; document.body.appendChild(a); a.click(); a.remove();
     });
