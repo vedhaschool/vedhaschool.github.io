@@ -50,8 +50,8 @@ html,body{background:#0E1532}
 })();
 (function () {
   var EXEC = 'https://script.google.com/macros/s/AKfycbzVzAYTRTpgT6KvfKbdXF9fVvMJ3CyCfQ2j8KQudaxLfqbmwUU-saI6M8l4w01DAmQM/exec';
-  var NAMES = { admin: 'VedhaOne Admin', admindesk: 'VedhaOne Admin', corr: 'VedhaOne', feedesk: 'VedhaOne Fees', tv: 'Vedha Live', home: 'VedhaOne' };
-  var OPEN = { admin: 'Opening VedhaOne Admin…', admindesk: 'Opening VedhaOne Admin…', feedesk: 'Opening the VedhaOne fee desk…' };
+  var NAMES = { admin: 'VedhaOne Admin', admindesk: 'VedhaOne Admin', coadmin: 'VedhaOne Co-admin', coadmindesk: 'VedhaOne Co-admin', corr: 'VedhaOne', feedesk: 'VedhaOne Fees', tv: 'Vedha Live', home: 'VedhaOne' };
+  var OPEN = { admin: 'Opening VedhaOne Admin…', admindesk: 'Opening VedhaOne Admin…', coadmin: 'Opening VedhaOne Co-admin…', coadmindesk: 'Opening VedhaOne Co-admin…', feedesk: 'Opening the VedhaOne fee desk…' };
   var q = location.search.replace(/^\?/, '');
   var keep = q.split('&').filter(function (p) { return /^(view|k|id|pv)=/.test(p); }).join('&');
   try { if (keep) localStorage.setItem('v1link', keep); else keep = localStorage.getItem('v1link') || ''; } catch (e) {}
