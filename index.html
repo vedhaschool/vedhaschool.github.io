@@ -156,19 +156,25 @@ html,body{background:#0E1532}
 })();
 </script>
 <script>
-/* TEST (a few minutes): stretch the app to the real iPhone screen and show the sizes */
+/* iPhone home-screen app: iOS sometimes reports the screen 59 short and sometimes in full.
+   So the app box is always sized from the real screen: screen height minus the status bar, down to the bottom edge,
+   and the app inside is told that exact height. */
 (function () {
-  if (!(window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) || !/iPhone|iPad|iPod/.test(navigator.userAgent)) return;
-  var probe = document.createElement('div'); probe.style.cssText = 'position:fixed;left:0;top:0;width:0;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)'; document.documentElement.appendChild(probe);
-  var w = document.getElementById('appw'), app = {}, box = document.createElement('div');
-  box.style.cssText = 'position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 64px);z-index:99;background:#FFE14D;color:#000;font:700 13px/1.4 system-ui,sans-serif;padding:8px 10px;border-radius:10px;pointer-events:none';
-  document.body.appendChild(box);
-  var fit = function () { var cs = getComputedStyle(probe), top = parseFloat(cs.paddingTop) || 0, H = Math.max(screen.width, screen.height); if (!H || innerHeight >= H - 2) return;
-    document.documentElement.style.height = H + 'px'; document.body.style.height = H + 'px'; w.style.bottom = 'auto'; w.style.height = (H - top) + 'px'; };
-  var show = function () { var r = w.getBoundingClientRect(); box.textContent = 'TEST 3 · screenshot when Today shows: screen ' + screen.height + ' · window ' + innerHeight + ' · box ' + Math.round(r.top) + '+' + Math.round(r.height) + ' · app ih ' + (app.ih || '?') + ' · vh ' + (app.vh || '?') + ' · lh ' + (app.lh || '?') + ' · bar ' + (app.nav || '?'); };
-  addEventListener('message', function (ev) { var d = ev.data || {}; if (!/\.googleusercontent\.com$/.test(String(ev.origin).replace(/^https:\/\//, '.'))) return;
-    if (d.t === 'vh-dbg') { app = d; show(); } if (d.t === 'vh-askh') { try { ev.source.postMessage({ t: 'vh-h', h: Math.round(w.getBoundingClientRect().height) }, ev.origin); } catch (e) {} } });
-  fit(); show(); var n = 0, iv = setInterval(function () { show(); if (++n > 90) { clearInterval(iv); box.remove(); } }, 1000);
+  if (!(window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) || !/iPhone|iPod/.test(navigator.userAgent)) return;
+  var probe = document.createElement('div'); probe.style.cssText = 'position:fixed;left:0;top:0;width:0;visibility:hidden;padding-top:env(safe-area-inset-top)'; document.documentElement.appendChild(probe);
+  var w = document.getElementById('appw'), H0 = 0;
+  var fit = function () {
+    var top = parseFloat(getComputedStyle(probe).paddingTop) || 0; if (!top) return;
+    var land = Math.abs(window.orientation || 0) === 90, H = land ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
+    if (!H) return; var h = Math.round(H - top); if (h === H0) return; H0 = h;
+    document.documentElement.style.height = H + 'px'; document.body.style.height = H + 'px';
+    w.style.top = top + 'px'; w.style.bottom = 'auto'; w.style.height = h + 'px';
+    try { var f = document.getElementById('app'); f.contentWindow.postMessage({ t: 'vh-h', h: h }, '*'); } catch (e) {}
+  };
+  addEventListener('message', function (ev) { var d = ev.data || {}; if (d.t !== 'vh-askh' || !/\.googleusercontent\.com$/.test(String(ev.origin).replace(/^https:\/\//, '.'))) return;
+    fit(); if (H0) try { ev.source.postMessage({ t: 'vh-h', h: H0 }, ev.origin); } catch (e) {} });
+  fit(); addEventListener('resize', fit); addEventListener('orientationchange', function () { H0 = 0; setTimeout(fit, 300); });
+  [300, 1000, 2500].forEach(function (t) { setTimeout(fit, t); });
 })();
 </script>
 </body>
