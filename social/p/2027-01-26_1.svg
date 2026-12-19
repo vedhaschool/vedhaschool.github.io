@@ -1,0 +1,47 @@
+<svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="card" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+<filter id="blur"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="2"></feGaussianBlur></filter>
+<filter id="cut" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="-7" stdDeviation="9" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8F2A"></stop><stop offset=".35" stop-color="#FFB867"></stop><stop offset=".62" stop-color="#FFF1DE"></stop><stop offset=".8" stop-color="#FFFFFF"></stop></linearGradient>
+<radialGradient id="halo" cx="540" cy="600" r="330" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"></stop><stop offset=".6" stop-color="#FFFFFF" stop-opacity=".35"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A3418"></stop><stop offset=".5" stop-color="#9C4A24"></stop><stop offset="1" stop-color="#6A2C14"></stop></linearGradient>
+<filter id="ts" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#7A2E08" flood-opacity=".35"></feDropShadow></filter></defs><rect width="1080" height="1080" fill="url(#bg)"></rect>
+<rect width="1080" height="1080" fill="url(#halo)"></rect>
+<g opacity=".22"><circle cx="540" cy="600" r="250" fill="none" stroke="#0B2A6F" stroke-width="5.0"></circle><line x1="540" y1="600" x2="790.0" y2="600.0" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="781.5" y2="664.7" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="756.5" y2="725.0" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="716.8" y2="776.8" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="665.0" y2="816.5" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="604.7" y2="841.5" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="540.0" y2="850.0" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="475.3" y2="841.5" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="415.0" y2="816.5" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="363.2" y2="776.8" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="323.5" y2="725.0" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="298.5" y2="664.7" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="290.0" y2="600.0" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="298.5" y2="535.3" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="323.5" y2="475.0" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="363.2" y2="423.2" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="415.0" y2="383.5" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="475.3" y2="358.5" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="540.0" y2="350.0" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="604.7" y2="358.5" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="665.0" y2="383.5" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="716.8" y2="423.2" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="756.5" y2="475.0" stroke="#0B2A6F" stroke-width="2.2"></line><line x1="540" y1="600" x2="781.5" y2="535.3" stroke="#0B2A6F" stroke-width="2.2"></line><circle cx="540" cy="600" r="35.0" fill="#0B2A6F"></circle></g>
+<path d="M170 470 q13 -10.4 26 0 q13 -10.4 26 0" stroke="#6A2C14" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M212 446 q9 -7.2 18 0 q9 -7.2 18 0" stroke="#6A2C14" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M244 486 q8 -6.4 16 0 q8 -6.4 16 0" stroke="#6A2C14" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M840 460 q12 -9.600000000000001 24 0 q12 -9.600000000000001 24 0" stroke="#6A2C14" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M882 492 q8 -6.4 16 0 q8 -6.4 16 0" stroke="#6A2C14" stroke-width="3" fill="none" stroke-linecap="round"></path>
+<text x="540" y="98" text-anchor="middle" font-family="M" font-weight="800" font-size="52" fill="#0B2A6F">VEDHA NURSERY &amp; PRIMARY SCHOOL</text>
+<text x="540" y="142" text-anchor="middle" font-family="M" font-weight="700" font-size="24" fill="#5A1E08" letter-spacing="11">PERNAMBUT</text>
+<text x="540" y="245" text-anchor="middle" font-family="DS" font-weight="700" font-size="74" fill="#FFFFFF" filter="url(#ts)" data-k="0">Happy</text>
+<text x="540" y="335" text-anchor="middle" font-family="M" font-weight="800" font-size="92" fill="#0B2A6F" letter-spacing="2" data-k="1">REPUBLIC DAY</text>
+<text x="540" y="385" text-anchor="middle" font-family="M" font-weight="700" font-size="28" fill="#5A1E08" letter-spacing="6" data-k="2">78TH · 26 JANUARY 2027</text>
+<g filter="url(#cut)" fill="url(#stone)">
+<path fill-rule="evenodd" d="M398 520 H682 V830 H398Z M482 830 V672 A58 58 0 0 1 598 672 V830Z"></path>
+<rect x="382" y="500" width="316" height="24" rx="3"></rect>
+<rect x="408" y="458" width="264" height="44"></rect>
+<rect x="432" y="434" width="216" height="26"></rect>
+<path d="M470 434 Q540 400 610 434Z"></path>
+<rect x="360" y="826" width="360" height="22"></rect><rect x="340" y="846" width="400" height="22"></rect>
+</g>
+<g stroke="#C9733F" stroke-width="2" opacity=".55"><line x1="420" y1="478" x2="660" y2="478"></line><line x1="410" y1="560" x2="470" y2="560"></line><line x1="610" y1="560" x2="670" y2="560"></line></g>
+<g filter="url(#cut)"><path d="M0 860 C200 820 380 850 540 846 C720 842 880 818 1080 846 L1080 1080 L0 1080Z" fill="#5DBB46"></path></g>
+<g filter="url(#cut)"><path d="M0 905 C240 878 460 910 680 896 C860 884 980 892 1080 900 L1080 1080 L0 1080Z" fill="#138808"></path></g>
+<g filter="url(#cut)"><path d="M0 955 C300 935 700 960 1080 940 L1080 1080 L0 1080Z" fill="#0B5A06"></path></g>
+
+<text x="540" y="1000" text-anchor="middle" font-family="M" font-weight="700" font-size="21" fill="#FFE29A" letter-spacing="5">SCHOOL OF KNOWLEDGE &amp; WISDOM</text>
+<g font-family="M" font-weight="500" font-size="22" fill="#FFFFFF">
+ <g transform="translate(318 1022)"><circle cx="15" cy="15" r="15" fill="#1877F2"></circle><path d="M17.5 24 v-7.5 h2.6 l.4-3 h-3 v-1.9 c0-.9.3-1.5 1.5-1.5 h1.6 v-2.7 c-.3 0-1.2-.1-2.3-.1 -2.3 0-3.9 1.4-3.9 4 v2.2 h-2.6 v3 h2.6 V24Z" fill="#fff"></path></g>
+ <text x="356" y="1042">vedhaschool1985</text>
+ <g transform="translate(570 1022)"><rect width="30" height="30" rx="9" fill="#D6297B"></rect><rect x="7" y="7" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2.2"></rect><circle cx="15" cy="15" r="3.8" fill="none" stroke="#fff" stroke-width="2.2"></circle><circle cx="20.3" cy="9.7" r="1.3" fill="#fff"></circle></g>
+ <text x="608" y="1042">vedhaschool</text>
+</g>
+<image href="LOGO" x="46" y="958" width="112" height="93"></image>
+<g transform="translate(908 935) rotate(-4)" filter="url(#card)">
+ <rect width="128" height="122" rx="14" fill="#FFFFFF"></rect>
+ <path d="M0 14 a14 14 0 0 1 14-14 h100 a14 14 0 0 1 14 14 v22 h-128Z" fill="#C8202F"></path>
+ <text x="64" y="26" text-anchor="middle" font-family="M" font-weight="700" font-size="15" fill="#fff" letter-spacing="1.5" data-k="3">JANUARY</text>
+ <text x="64" y="94" text-anchor="middle" font-family="M" font-weight="800" font-size="58" fill="#13294B" data-k="4">26</text>
+ <text x="64" y="114" text-anchor="middle" font-family="M" font-weight="700" font-size="14" fill="#C8202F" letter-spacing="3" data-k="5">2027</text>
+ <rect x="30" y="-8" width="8" height="18" rx="4" fill="#8A93A6"></rect><rect x="90" y="-8" width="8" height="18" rx="4" fill="#8A93A6"></rect>
+</g></svg>

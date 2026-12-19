@@ -1,0 +1,37 @@
+<svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="card" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+<filter id="blur"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="2"></feGaussianBlur></filter>
+<filter id="cut" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="-7" stdDeviation="9" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+<radialGradient id="bg" cx="540" cy="560" r="760" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E9F7FF"></stop><stop offset="1" stop-color="#BFE3F7"></stop></radialGradient>
+<linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8D6"></stop><stop offset="1" stop-color="#FFD35A"></stop></linearGradient>
+<linearGradient id="beam2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE38A" stop-opacity=".75"></stop><stop offset="1" stop-color="#FFE38A" stop-opacity="0"></stop></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#1B4A6B" flood-opacity=".3"></feDropShadow></filter></defs><rect width="1080" height="1080" fill="url(#bg)"></rect>
+<text x="540" y="96" text-anchor="middle" font-family="M" font-weight="800" font-size="50" fill="#13294B" letter-spacing="1">VEDHA NURSERY &amp; PRIMARY SCHOOL</text>
+<text x="540" y="140" text-anchor="middle" font-family="M" font-weight="700" font-size="24" fill="#E8650F" letter-spacing="11">PERNAMBUT</text>
+<text x="540" y="235" text-anchor="middle" font-family="DS" font-weight="700" font-size="76" fill="#E8650F" data-k="0">Your child's first step</text>
+<text x="540" y="300" text-anchor="middle" font-family="M" font-weight="800" font-size="44" fill="#13294B" letter-spacing="2" data-k="1">STARTS AT VEDHA</text>
+<g filter="url(#sh)">
+<rect x="390" y="350" width="300" height="420" rx="14" fill="#13294B"></rect>
+<rect x="410" y="370" width="260" height="400" fill="url(#light)"></rect>
+<path d="M410 370 L470 392 L470 790 L410 770Z" fill="#2B59C3"></path><circle cx="458" cy="590" r="6" fill="#FFD23F"></circle>
+</g>
+<polygon points="410,770 670,770 820,980 260,980" fill="url(#beam2)"></polygon>
+<g transform="translate(478 880) rotate(-10)"><ellipse rx="11" ry="17" fill="#F7941D"></ellipse><circle cx="-6" cy="-22" r="4" fill="#F7941D"></circle><circle cx="2" cy="-25" r="4" fill="#F7941D"></circle><circle cx="9" cy="-21" r="3.5" fill="#F7941D"></circle></g><g transform="translate(524 846) rotate(8)"><ellipse rx="11" ry="17" fill="#F7941D"></ellipse><circle cx="-6" cy="-22" r="4" fill="#F7941D"></circle><circle cx="2" cy="-25" r="4" fill="#F7941D"></circle><circle cx="9" cy="-21" r="3.5" fill="#F7941D"></circle></g><g transform="translate(504 810) rotate(-8)"><ellipse rx="11" ry="17" fill="#F7941D"></ellipse><circle cx="-6" cy="-22" r="4" fill="#F7941D"></circle><circle cx="2" cy="-25" r="4" fill="#F7941D"></circle><circle cx="9" cy="-21" r="3.5" fill="#F7941D"></circle></g><g transform="translate(548 780) rotate(10)"><ellipse rx="11" ry="17" fill="#F7941D"></ellipse><circle cx="-6" cy="-22" r="4" fill="#F7941D"></circle><circle cx="2" cy="-25" r="4" fill="#F7941D"></circle><circle cx="9" cy="-21" r="3.5" fill="#F7941D"></circle></g>
+<g transform="translate(160 560)"><rect x="-110" y="-70" width="220" height="140" rx="20" fill="#FFFFFF" filter="url(#sh)"></rect><text y="-12" text-anchor="middle" font-family="M" font-weight="800" font-size="30" fill="#13294B" data-k="2">ADMISSIONS</text><text y="34" text-anchor="middle" font-family="M" font-weight="800" font-size="40" fill="#E8650F" data-k="3">2027–28</text></g>
+<g transform="translate(920 560)"><rect x="-110" y="-70" width="220" height="140" rx="20" fill="#FFFFFF" filter="url(#sh)"></rect><text y="-12" text-anchor="middle" font-family="M" font-weight="800" font-size="28" fill="#13294B" data-k="4">ENQUIRIES</text><text y="30" text-anchor="middle" font-family="M" font-weight="800" font-size="34" fill="#1F8A3A" data-k="5">OPEN NOW</text></g>
+<text x="160" y="700" text-anchor="middle" font-family="M" font-weight="700" font-size="22" fill="#13294B" data-k="6">LKG · UKG</text><text x="160" y="730" text-anchor="middle" font-family="M" font-weight="700" font-size="22" fill="#13294B" data-k="7">Std I to V</text>
+<text x="920" y="700" text-anchor="middle" font-family="M" font-weight="700" font-size="22" fill="#13294B" data-k="8">Activity Based</text><text x="920" y="730" text-anchor="middle" font-family="M" font-weight="700" font-size="22" fill="#13294B" data-k="9">Learning</text>
+<text x="540" y="935" text-anchor="middle" font-family="M" font-weight="700" font-style="italic" font-size="26" fill="#13294B" data-k="10">Visit our school office or message us on Facebook / Instagram</text>
+<rect x="0" y="955" width="1080" height="125" fill="#13294B"></rect>
+
+<text x="540" y="1000" text-anchor="middle" font-family="M" font-weight="700" font-size="21" fill="#FFD23F" letter-spacing="5">SCHOOL OF KNOWLEDGE &amp; WISDOM</text>
+<g font-family="M" font-weight="500" font-size="22" fill="#FFFFFF">
+ <g transform="translate(318 1022)"><circle cx="15" cy="15" r="15" fill="#1877F2"></circle><path d="M17.5 24 v-7.5 h2.6 l.4-3 h-3 v-1.9 c0-.9.3-1.5 1.5-1.5 h1.6 v-2.7 c-.3 0-1.2-.1-2.3-.1 -2.3 0-3.9 1.4-3.9 4 v2.2 h-2.6 v3 h2.6 V24Z" fill="#fff"></path></g>
+ <text x="356" y="1042">vedhaschool1985</text>
+ <g transform="translate(570 1022)"><rect width="30" height="30" rx="9" fill="#D6297B"></rect><rect x="7" y="7" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2.2"></rect><circle cx="15" cy="15" r="3.8" fill="none" stroke="#fff" stroke-width="2.2"></circle><circle cx="20.3" cy="9.7" r="1.3" fill="#fff"></circle></g>
+ <text x="608" y="1042">vedhaschool</text>
+</g>
+<image href="LOGO" x="46" y="958" width="112" height="93"></image>
+</svg>

@@ -1,0 +1,45 @@
+<svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="card" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+<filter id="blur"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="2"></feGaussianBlur></filter>
+<filter id="cut" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="-7" stdDeviation="9" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F79A45"></stop><stop offset=".45" stop-color="#FFC56B"></stop><stop offset=".7" stop-color="#FFE2A0"></stop></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFBE0"></stop><stop offset="1" stop-color="#FFD35A"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg)"></rect>
+<circle cx="300" cy="610" r="140" fill="url(#sun)"></circle>
+<text x="540" y="96" text-anchor="middle" font-family="M" font-weight="800" font-size="50" fill="#6A1E08" letter-spacing="1">VEDHA NURSERY &amp; PRIMARY SCHOOL</text>
+<text x="540" y="140" text-anchor="middle" font-family="M" font-weight="700" font-size="24" fill="#FFFFFF" letter-spacing="11">PERNAMBUT</text>
+<text x="540" y="245" text-anchor="middle" font-family="AT" font-weight="800" font-size="94" fill="#6A1E08" data-k="0">உழவர் திருநாள்</text>
+<text x="540" y="338" text-anchor="middle" font-family="AT" font-weight="800" font-size="58" fill="#FFFFFF" data-k="1">நல்வாழ்த்துக்கள்</text>
+<text x="540" y="398" text-anchor="middle" font-family="M" font-weight="700" font-style="italic" font-size="30" fill="#6A1E08" data-k="2">Thank you, farmers – the hands that feed us</text>
+<g filter="url(#cut)"><path d="M0 660 C220 620 440 650 640 640 C820 630 960 620 1080 640 L1080 1080 L0 1080Z" fill="#9CCB4A"></path></g>
+<g fill="#2A1608" transform="translate(760 600)">
+<ellipse cx="0" cy="-82" rx="17" ry="19"></ellipse><path d="M-22 -96 q22 -22 44 0 q-6 -8 -22 -8 q-16 0 -22 8Z"></path>
+<path d="M-24 -62 Q0 -70 24 -62 L32 30 L-30 30Z"></path>
+<path d="M-26 28 L-20 120 L-6 120 L0 40 L6 120 L20 120 L28 28Z"></path>
+<path d="M22 -56 L70 -120" stroke="#2A1608" stroke-width="7" stroke-linecap="round"></path><path d="M62 -140 l26 10 l-14 22 l-22 -10Z"></path>
+<path d="M-22 -56 L-46 0" stroke="#2A1608" stroke-width="12" stroke-linecap="round"></path>
+</g>
+<g filter="url(#cut)"><path d="M0 720 C240 690 480 730 700 712 C860 700 980 706 1080 712 L1080 1080 L0 1080Z" fill="#5FA83A"></path></g>
+<g filter="url(#cut)"><path d="M0 790 C260 760 520 800 760 780 C900 770 1000 772 1080 778 L1080 1080 L0 1080Z" fill="#3D8B2C"></path></g>
+<path d="M0 800 C300 770 700 820 1080 786" stroke="#2F7A2C" stroke-width="3" fill="none" opacity=".5"></path><path d="M0 824 C300 794 700 844 1080 810" stroke="#2F7A2C" stroke-width="3" fill="none" opacity=".5"></path><path d="M0 848 C300 818 700 868 1080 834" stroke="#2F7A2C" stroke-width="3" fill="none" opacity=".5"></path><path d="M0 872 C300 842 700 892 1080 858" stroke="#2F7A2C" stroke-width="3" fill="none" opacity=".5"></path><path d="M0 896 C300 866 700 916 1080 882" stroke="#2F7A2C" stroke-width="3" fill="none" opacity=".5"></path><path d="M0 920 C300 890 700 940 1080 906" stroke="#2F7A2C" stroke-width="3" fill="none" opacity=".5"></path><path d="M0 944 C300 914 700 964 1080 930" stroke="#2F7A2C" stroke-width="3" fill="none" opacity=".5"></path>
+<text x="540" y="862" text-anchor="middle" font-family="AT" font-weight="800" font-size="32" fill="#FFFFFF" data-k="3">சுழன்றும்ஏர்ப் பின்னது உலகம் அதனால்</text>
+<text x="540" y="906" text-anchor="middle" font-family="AT" font-weight="800" font-size="32" fill="#FFFFFF" data-k="4">உழந்தும் உழவே தலை</text>
+<g filter="url(#cut)"><path d="M0 950 C300 930 700 955 1080 935 L1080 1080 L0 1080Z" fill="#1E5A22"></path></g>
+
+<text x="540" y="1000" text-anchor="middle" font-family="M" font-weight="700" font-size="21" fill="#FFE29A" letter-spacing="5">SCHOOL OF KNOWLEDGE &amp; WISDOM</text>
+<g font-family="M" font-weight="500" font-size="22" fill="#FFFFFF">
+ <g transform="translate(318 1022)"><circle cx="15" cy="15" r="15" fill="#1877F2"></circle><path d="M17.5 24 v-7.5 h2.6 l.4-3 h-3 v-1.9 c0-.9.3-1.5 1.5-1.5 h1.6 v-2.7 c-.3 0-1.2-.1-2.3-.1 -2.3 0-3.9 1.4-3.9 4 v2.2 h-2.6 v3 h2.6 V24Z" fill="#fff"></path></g>
+ <text x="356" y="1042">vedhaschool1985</text>
+ <g transform="translate(570 1022)"><rect width="30" height="30" rx="9" fill="#D6297B"></rect><rect x="7" y="7" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2.2"></rect><circle cx="15" cy="15" r="3.8" fill="none" stroke="#fff" stroke-width="2.2"></circle><circle cx="20.3" cy="9.7" r="1.3" fill="#fff"></circle></g>
+ <text x="608" y="1042">vedhaschool</text>
+</g>
+<image href="LOGO" x="46" y="958" width="112" height="93"></image>
+<g transform="translate(908 935) rotate(-4)" filter="url(#card)">
+ <rect width="128" height="122" rx="14" fill="#FFFFFF"></rect>
+ <path d="M0 14 a14 14 0 0 1 14-14 h100 a14 14 0 0 1 14 14 v22 h-128Z" fill="#C8202F"></path>
+ <text x="64" y="26" text-anchor="middle" font-family="M" font-weight="700" font-size="15" fill="#fff" letter-spacing="1.5" data-k="5">JANUARY</text>
+ <text x="64" y="94" text-anchor="middle" font-family="M" font-weight="800" font-size="58" fill="#13294B" data-k="6">17</text>
+ <text x="64" y="114" text-anchor="middle" font-family="M" font-weight="700" font-size="14" fill="#C8202F" letter-spacing="3" data-k="7">2027</text>
+ <rect x="30" y="-8" width="8" height="18" rx="4" fill="#8A93A6"></rect><rect x="90" y="-8" width="8" height="18" rx="4" fill="#8A93A6"></rect>
+</g></svg>

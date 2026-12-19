@@ -1,0 +1,39 @@
+<svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="card" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+<filter id="blur"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="2"></feGaussianBlur></filter>
+<filter id="cut" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="-7" stdDeviation="9" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A5B"></stop><stop offset=".45" stop-color="#FFB36B"></stop><stop offset=".8" stop-color="#FFD99A"></stop></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFBE6"></stop><stop offset=".7" stop-color="#FFE38A"></stop><stop offset="1" stop-color="#FFC94A"></stop></radialGradient>
+<radialGradient id="sglow" cx="540" cy="700" r="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".9"></stop><stop offset="1" stop-color="#FFF6C8" stop-opacity="0"></stop></radialGradient>
+<filter id="ts" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#9A3B12" flood-opacity=".35"></feDropShadow></filter></defs><rect width="1080" height="1080" fill="url(#bg)"></rect>
+<rect width="1080" height="1080" fill="url(#sglow)"></rect><polygon points="540,700 -136,517 -114,451" fill="#FFF3C9" opacity=".22"></polygon><polygon points="540,700 -46,317 -5,261" fill="#FFF3C9" opacity=".22"></polygon><polygon points="540,700 101,155 157,114" fill="#FFF3C9" opacity=".22"></polygon><polygon points="540,700 291,46 357,24" fill="#FFF3C9" opacity=".22"></polygon><polygon points="540,700 505,1 575,1" fill="#FFF3C9" opacity=".22"></polygon><polygon points="540,700 723,24 789,46" fill="#FFF3C9" opacity=".22"></polygon><polygon points="540,700 923,114 979,155" fill="#FFF3C9" opacity=".22"></polygon><polygon points="540,700 1085,261 1126,317" fill="#FFF3C9" opacity=".22"></polygon><polygon points="540,700 1194,451 1216,517" fill="#FFF3C9" opacity=".22"></polygon>
+<circle cx="540" cy="700" r="165" fill="url(#sun)"></circle>
+<path d="M170 420 q14 -11.200000000000001 28 0 q14 -11.200000000000001 28 0" stroke="#7A2E14" stroke-width="3.2" fill="none" stroke-linecap="round"></path><path d="M215 390 q10 -8.0 20 0 q10 -8.0 20 0" stroke="#7A2E14" stroke-width="3.2" fill="none" stroke-linecap="round"></path><path d="M250 440 q8 -6.4 16 0 q8 -6.4 16 0" stroke="#7A2E14" stroke-width="3.2" fill="none" stroke-linecap="round"></path><path d="M830 400 q13 -10.4 26 0 q13 -10.4 26 0" stroke="#7A2E14" stroke-width="3.2" fill="none" stroke-linecap="round"></path><path d="M870 440 q9 -7.2 18 0 q9 -7.2 18 0" stroke="#7A2E14" stroke-width="3.2" fill="none" stroke-linecap="round"></path>
+<text x="540" y="98" text-anchor="middle" font-family="M" font-weight="800" font-size="50" fill="#7A2410" letter-spacing="1">VEDHA NURSERY &amp; PRIMARY SCHOOL</text>
+<text x="540" y="142" text-anchor="middle" font-family="M" font-weight="700" font-size="24" fill="#FFFFFF" letter-spacing="11">PERNAMBUT</text>
+<text x="540" y="268" text-anchor="middle" font-family="DS" font-weight="700" font-size="104" fill="#FFFFFF" filter="url(#ts)" data-k="0">Happy New Year</text>
+<text x="540" y="520" text-anchor="middle" font-family="BB" font-size="270" fill="#FFFFFF" letter-spacing="10" filter="url(#ts)" data-k="1">2027</text>
+<g filter="url(#cut)"><path d="M0 720 C160 670 300 690 430 712 C560 735 700 690 820 672 C940 655 1020 676 1080 690 L1080 1080 L0 1080Z" fill="#3E9C84"></path></g>
+<g filter="url(#cut)"><path d="M0 790 C190 745 360 770 540 760 C720 750 880 728 1080 760 L1080 1080 L0 1080Z" fill="#23755F"></path></g>
+<g filter="url(#cut)"><path d="M0 820 C230 800 420 830 620 812 C800 796 940 805 1080 815 L1080 1080 L0 1080Z" fill="#14503F"></path></g>
+<text x="540" y="878" text-anchor="middle" font-family="M" font-weight="700" font-style="italic" font-size="36" fill="#FFE29A" data-k="2">New year, new hopes, new lessons.</text>
+<text x="540" y="922" text-anchor="middle" font-family="M" font-weight="500" font-size="31" fill="#FFFFFF" data-k="3">Warm wishes from the Vedha family</text>
+
+<text x="540" y="1000" text-anchor="middle" font-family="M" font-weight="700" font-size="21" fill="#FFE29A" letter-spacing="5">SCHOOL OF KNOWLEDGE &amp; WISDOM</text>
+<g font-family="M" font-weight="500" font-size="22" fill="#FFFFFF">
+ <g transform="translate(318 1022)"><circle cx="15" cy="15" r="15" fill="#1877F2"></circle><path d="M17.5 24 v-7.5 h2.6 l.4-3 h-3 v-1.9 c0-.9.3-1.5 1.5-1.5 h1.6 v-2.7 c-.3 0-1.2-.1-2.3-.1 -2.3 0-3.9 1.4-3.9 4 v2.2 h-2.6 v3 h2.6 V24Z" fill="#fff"></path></g>
+ <text x="356" y="1042">vedhaschool1985</text>
+ <g transform="translate(570 1022)"><rect width="30" height="30" rx="9" fill="#D6297B"></rect><rect x="7" y="7" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2.2"></rect><circle cx="15" cy="15" r="3.8" fill="none" stroke="#fff" stroke-width="2.2"></circle><circle cx="20.3" cy="9.7" r="1.3" fill="#fff"></circle></g>
+ <text x="608" y="1042">vedhaschool</text>
+</g>
+<image href="LOGO" x="46" y="958" width="112" height="93"></image>
+<g transform="translate(908 935) rotate(-4)" filter="url(#card)">
+ <rect width="128" height="122" rx="14" fill="#FFFFFF"></rect>
+ <path d="M0 14 a14 14 0 0 1 14-14 h100 a14 14 0 0 1 14 14 v22 h-128Z" fill="#C8202F"></path>
+ <text x="64" y="26" text-anchor="middle" font-family="M" font-weight="700" font-size="15" fill="#fff" letter-spacing="1.5" data-k="4">JANUARY</text>
+ <text x="64" y="94" text-anchor="middle" font-family="M" font-weight="800" font-size="58" fill="#13294B" data-k="5">1</text>
+ <text x="64" y="114" text-anchor="middle" font-family="M" font-weight="700" font-size="14" fill="#C8202F" letter-spacing="3" data-k="6">2027</text>
+ <rect x="30" y="-8" width="8" height="18" rx="4" fill="#8A93A6"></rect><rect x="90" y="-8" width="8" height="18" rx="4" fill="#8A93A6"></rect>
+</g></svg>

@@ -1,0 +1,36 @@
+<svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="card" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+<filter id="blur"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="2"></feGaussianBlur></filter>
+<filter id="cut" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="-7" stdDeviation="9" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A1A"></stop><stop offset=".55" stop-color="#FFB04D"></stop><stop offset="1" stop-color="#FFE0A8"></stop></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFBE6"></stop><stop offset="1" stop-color="#FFD35A"></stop></radialGradient></defs><rect width="1080" height="1080" fill="url(#bg)"></rect>
+<circle cx="250" cy="640" r="140" fill="url(#sun)"></circle>
+<text x="540" y="96" text-anchor="middle" font-family="M" font-weight="800" font-size="50" fill="#5A1A00" letter-spacing="1">VEDHA NURSERY &amp; PRIMARY SCHOOL</text>
+<text x="540" y="140" text-anchor="middle" font-family="M" font-weight="700" font-size="24" fill="#FFFFFF" letter-spacing="11">PERNAMBUT</text>
+<text x="80" y="270" text-anchor="start" font-family="M" font-weight="800" font-size="44" fill="#FFFFFF" letter-spacing="8" data-k="0">NATIONAL</text><text x="80" y="360" text-anchor="start" font-family="M" font-weight="800" font-size="92" fill="#5A1A00" data-k="1">YOUTH DAY</text>
+<text x="82" y="410" text-anchor="start" font-family="M" font-weight="700" font-size="26" fill="#5A1A00" font-style="italic" data-k="2">Swami Vivekananda Jayanti · 12 January</text>
+<g filter="url(#cut)"><path d="M0 780 L220 600 L360 680 L560 560 L760 440 L900 600 L1080 720 L1080 1080 L0 1080Z" fill="#8A3A12"></path></g>
+<path d="M760 440 L800 492 L780 486 L760 510 L740 486 L722 492Z" fill="#FFFFFF" opacity=".85"></path>
+<line x1="760" y1="440" x2="760" y2="350" stroke="#3A1A05" stroke-width="5"></line><rect x="762" y="352" width="78" height="16" fill="#FF9933" stroke="#5A1A00" stroke-width="1"></rect><rect x="762" y="368" width="78" height="16" fill="#FFFFFF"></rect><rect x="762" y="384" width="78" height="16" fill="#138808"></rect><circle cx="801" cy="376" r="5" fill="none" stroke="#0B2A6F" stroke-width="2"></circle>
+<g filter="url(#cut)"><path d="M0 850 C260 810 520 860 760 830 C900 812 1000 820 1080 826 L1080 1080 L0 1080Z" fill="#5A2208"></path></g>
+<text x="540" y="890" text-anchor="middle" font-family="M" font-weight="700" font-size="31" fill="#FFE0A8" font-style="italic" data-k="3">“Arise, awake, and stop not till the goal is reached.”</text>
+<text x="540" y="928" text-anchor="middle" font-family="M" font-weight="700" font-size="24" fill="#FFFFFF" data-k="4">– Swami Vivekananda</text>
+<rect x="0" y="960" width="1080" height="120" fill="#3A1604"></rect>
+<text x="540" y="1000" text-anchor="middle" font-family="M" font-weight="700" font-size="21" fill="#FFE0A8" letter-spacing="5">SCHOOL OF KNOWLEDGE &amp; WISDOM</text>
+<g font-family="M" font-weight="500" font-size="22" fill="#FFFFFF">
+ <g transform="translate(318 1022)"><circle cx="15" cy="15" r="15" fill="#1877F2"></circle><path d="M17.5 24 v-7.5 h2.6 l.4-3 h-3 v-1.9 c0-.9.3-1.5 1.5-1.5 h1.6 v-2.7 c-.3 0-1.2-.1-2.3-.1 -2.3 0-3.9 1.4-3.9 4 v2.2 h-2.6 v3 h2.6 V24Z" fill="#fff"></path></g>
+ <text x="356" y="1042">vedhaschool1985</text>
+ <g transform="translate(570 1022)"><rect width="30" height="30" rx="9" fill="#D6297B"></rect><rect x="7" y="7" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2.2"></rect><circle cx="15" cy="15" r="3.8" fill="none" stroke="#fff" stroke-width="2.2"></circle><circle cx="20.3" cy="9.7" r="1.3" fill="#fff"></circle></g>
+ <text x="608" y="1042">vedhaschool</text>
+</g>
+<image href="LOGO" x="46" y="958" width="112" height="93"></image>
+<g transform="translate(908 935) rotate(-4)" filter="url(#card)">
+ <rect width="128" height="122" rx="14" fill="#FFFFFF"></rect>
+ <path d="M0 14 a14 14 0 0 1 14-14 h100 a14 14 0 0 1 14 14 v22 h-128Z" fill="#C8202F"></path>
+ <text x="64" y="26" text-anchor="middle" font-family="M" font-weight="700" font-size="15" fill="#fff" letter-spacing="1.5" data-k="5">JANUARY</text>
+ <text x="64" y="94" text-anchor="middle" font-family="M" font-weight="800" font-size="58" fill="#13294B" data-k="6">12</text>
+ <text x="64" y="114" text-anchor="middle" font-family="M" font-weight="700" font-size="14" fill="#C8202F" letter-spacing="3" data-k="7">2027</text>
+ <rect x="30" y="-8" width="8" height="18" rx="4" fill="#8A93A6"></rect><rect x="90" y="-8" width="8" height="18" rx="4" fill="#8A93A6"></rect>
+</g></svg>
