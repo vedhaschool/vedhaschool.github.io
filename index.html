@@ -54,7 +54,11 @@ html,body{background:#0E1532}
   var OPEN = { admin: 'Opening VedhaOne Admin…', admindesk: 'Opening VedhaOne Admin…', coadmin: 'Opening VedhaOne Co-admin…', coadmindesk: 'Opening VedhaOne Co-admin…', feedesk: 'Opening the VedhaOne fee desk…' };
   var q = location.search.replace(/^\?/, '');
   var keep = q.split('&').filter(function (p) { return /^(view|k|id|pv)=/.test(p); }).join('&');
-  try { if (keep) localStorage.setItem('v1link', keep); else keep = localStorage.getItem('v1link') || ''; } catch (e) {}
+  /* The installed app opens the link saved on this device. An Admin link is never replaced by another person's link
+     (for example when Mr. Vinoth (Admin) checks the co-admin link on his own Mac): that link opens once, his app stays his. */
+  try { if (keep) { var old0 = localStorage.getItem('v1link') || '', isAdm = function (l) { return /(?:^|&)view=admin(?:desk)?(?:&|$)/.test(l); };
+      if (!(isAdm(old0) && !isAdm(keep))) localStorage.setItem('v1link', keep); }
+    else keep = localStorage.getItem('v1link') || ''; } catch (e) {}
   var sp = document.getElementById('splash');
   if (!keep) { document.getElementById('msg').style.display = 'block'; document.getElementById('bt').style.display = 'none'; return; }
   var view = (/(?:^|&)view=([^&]+)/.exec(keep) || [])[1] || (/(?:^|&)id=/.test(keep) ? 'home' : '');
