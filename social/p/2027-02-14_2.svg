@@ -1,0 +1,27 @@
+<svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="card" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+<filter id="blur"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="2"></feGaussianBlur></filter>
+<filter id="cut" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="-7" stdDeviation="9" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+
+<filter id="ds" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".28"></feDropShadow></filter><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FEF9C3"></stop><stop offset="1" stop-color="#FDE047"></stop></linearGradient></defs><rect width="1080" height="1080" fill="url(#bg)"></rect><text x="540" y="96" text-anchor="middle" font-family="M" font-weight="800" font-size="50" fill="#111827" letter-spacing="1">VEDHA NURSERY &amp; PRIMARY SCHOOL</text>
+<text x="540" y="140" text-anchor="middle" font-family="M" font-weight="700" font-size="24" fill="#B91C1C" letter-spacing="11">PERNAMBUT</text>
+<text x="540" y="250" text-anchor="middle" font-family="M" font-weight="800" font-size="96" fill="#B91C1C" data-k="0">GO FOR GOLD!</text>
+<rect x="0" y="420" width="1080" height="150" fill="#111827"></rect><g filter="url(#ds)"><rect x="440" y="385" width="200" height="220" rx="24" fill="#111827" stroke="#FDE047" stroke-width="6"></rect></g>
+<text x="540" y="480" text-anchor="middle" font-family="M" font-weight="800" font-size="44" fill="#FDE047" data-k="1">VEDHA</text><text x="540" y="540" text-anchor="middle" font-family="M" font-weight="800" font-size="44" fill="#fff" data-k="2">KARATE</text>
+<text x="200" y="512" text-anchor="middle" font-family="M" font-weight="800" font-size="34" fill="#FDE047" data-k="3">DISTRICT LEVEL</text><text x="880" y="512" text-anchor="middle" font-family="M" font-weight="800" font-size="34" fill="#FDE047" data-k="4">COMPETITION</text>
+<text x="540" y="686" text-anchor="middle" font-family="F_OI" font-weight="400" font-size="44" fill="#111827" data-k="5">வெற்றி பெற வாழ்த்துக்கள்</text>
+<text x="540" y="770" text-anchor="middle" font-family="M" font-weight="800" font-size="34" fill="#111827" data-k="6">Best wishes to our little black belts in the making</text>
+<text x="540" y="840" text-anchor="middle" font-family="M" font-weight="800" font-size="44" fill="#B91C1C" data-k="7">Discipline · Focus · Courage</text>
+<text x="540" y="905" text-anchor="middle" font-family="AC" font-weight="800" font-size="46" fill="#111827" style="font-stretch:78%" data-k="8">கட்டுப்பாடு · கவனம் · துணிவு</text>
+
+<text x="540" y="1000" text-anchor="middle" font-family="M" font-weight="700" font-size="21" fill="#111827" letter-spacing="5">SCHOOL OF KNOWLEDGE &amp; WISDOM</text>
+<g font-family="M" font-weight="500" font-size="22" fill="#111827">
+ <g transform="translate(318 1022)"><circle cx="15" cy="15" r="15" fill="#1877F2"></circle><path d="M17.5 24 v-7.5 h2.6 l.4-3 h-3 v-1.9 c0-.9.3-1.5 1.5-1.5 h1.6 v-2.7 c-.3 0-1.2-.1-2.3-.1 -2.3 0-3.9 1.4-3.9 4 v2.2 h-2.6 v3 h2.6 V24Z" fill="#fff"></path></g>
+ <text x="356" y="1042">vedhaschool1985</text>
+ <g transform="translate(570 1022)"><rect width="30" height="30" rx="9" fill="#D6297B"></rect><rect x="7" y="7" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2.2"></rect><circle cx="15" cy="15" r="3.8" fill="none" stroke="#fff" stroke-width="2.2"></circle><circle cx="20.3" cy="9.7" r="1.3" fill="#fff"></circle></g>
+ <text x="608" y="1042">vedhaschool</text>
+</g>
+<image href="LOGO" x="46" y="958" width="112" height="93"></image>
+</svg>

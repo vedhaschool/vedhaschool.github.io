@@ -1,0 +1,31 @@
+<svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="card" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+<filter id="blur"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="2"></feGaussianBlur></filter>
+<filter id="cut" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="-7" stdDeviation="9" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+
+<filter id="ds" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".28"></feDropShadow></filter><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF2"></stop><stop offset="1" stop-color="#FFE8A3"></stop></linearGradient></defs><rect width="1080" height="1080" fill="url(#bg)"></rect><text x="540" y="96" text-anchor="middle" font-family="M" font-weight="800" font-size="50" fill="#3B0764" letter-spacing="1">VEDHA NURSERY &amp; PRIMARY SCHOOL</text>
+<text x="540" y="140" text-anchor="middle" font-family="M" font-weight="700" font-size="24" fill="#B5410F" letter-spacing="11">PERNAMBUT</text>
+<text x="540" y="215" text-anchor="middle" font-family="IS06" font-weight="400" font-size="70" fill="#7E22CE" data-k="0">உலக புற்றுநோய் தினம்</text>
+<path d="M170 660 A370 370 0 0 1 910 660" stroke="#EF4444" stroke-width="46" fill="none"></path><path d="M212 660 A328 328 0 0 1 868 660" stroke="#F97316" stroke-width="46" fill="none"></path><path d="M254 660 A286 286 0 0 1 826 660" stroke="#FACC15" stroke-width="46" fill="none"></path><path d="M296 660 A244 244 0 0 1 784 660" stroke="#22C55E" stroke-width="46" fill="none"></path><path d="M338 660 A202 202 0 0 1 742 660" stroke="#3B82F6" stroke-width="46" fill="none"></path><text x="540" y="590" text-anchor="middle" font-family="M" font-weight="800" font-size="54" fill="#3B0764" data-k="1">Eat a</text><text x="540" y="652" text-anchor="middle" font-family="M" font-weight="800" font-size="64" fill="#DB2777" data-k="2">rainbow</text>
+<text x="540" y="730" text-anchor="middle" font-family="M" font-weight="800" font-size="36" fill="#3B0764" data-k="3">Colourful fruits and vegetables every day</text><text x="540" y="782" text-anchor="middle" font-family="M" font-weight="800" font-size="36" fill="#3B0764" data-k="4">keep our children strong</text>
+<text x="540" y="850" text-anchor="middle" font-family="AC" font-weight="800" font-size="44" fill="#7E22CE" style="font-stretch:78%" data-k="5">தினமும் பழங்கள், காய்கறிகள் – நலமான வாழ்வு</text>
+<text x="540" y="915" text-anchor="middle" font-family="M" font-weight="800" font-size="28" fill="#B5410F" letter-spacing="3" data-k="6">WORLD CANCER DAY · 4 FEBRUARY</text>
+
+<text x="540" y="1000" text-anchor="middle" font-family="M" font-weight="700" font-size="21" fill="#3B0764" letter-spacing="5">SCHOOL OF KNOWLEDGE &amp; WISDOM</text>
+<g font-family="M" font-weight="500" font-size="22" fill="#3B0764">
+ <g transform="translate(318 1022)"><circle cx="15" cy="15" r="15" fill="#1877F2"></circle><path d="M17.5 24 v-7.5 h2.6 l.4-3 h-3 v-1.9 c0-.9.3-1.5 1.5-1.5 h1.6 v-2.7 c-.3 0-1.2-.1-2.3-.1 -2.3 0-3.9 1.4-3.9 4 v2.2 h-2.6 v3 h2.6 V24Z" fill="#fff"></path></g>
+ <text x="356" y="1042">vedhaschool1985</text>
+ <g transform="translate(570 1022)"><rect width="30" height="30" rx="9" fill="#D6297B"></rect><rect x="7" y="7" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2.2"></rect><circle cx="15" cy="15" r="3.8" fill="none" stroke="#fff" stroke-width="2.2"></circle><circle cx="20.3" cy="9.7" r="1.3" fill="#fff"></circle></g>
+ <text x="608" y="1042">vedhaschool</text>
+</g>
+<image href="LOGO" x="46" y="958" width="112" height="93"></image>
+<g transform="translate(908 935) rotate(-4)" filter="url(#card)">
+ <rect width="128" height="122" rx="14" fill="#FFFFFF"></rect>
+ <path d="M0 14 a14 14 0 0 1 14-14 h100 a14 14 0 0 1 14 14 v22 h-128Z" fill="#C8202F"></path>
+ <text x="64" y="26" text-anchor="middle" font-family="M" font-weight="700" font-size="15" fill="#fff" letter-spacing="1.5" data-k="7">FEBRUARY</text>
+ <text x="64" y="94" text-anchor="middle" font-family="M" font-weight="800" font-size="58" fill="#13294B" data-k="8">4</text>
+ <text x="64" y="114" text-anchor="middle" font-family="M" font-weight="700" font-size="14" fill="#C8202F" letter-spacing="3" data-k="9">2027</text>
+ <rect x="30" y="-8" width="8" height="18" rx="4" fill="#8A93A6"></rect><rect x="90" y="-8" width="8" height="18" rx="4" fill="#8A93A6"></rect>
+</g></svg>

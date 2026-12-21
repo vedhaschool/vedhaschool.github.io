@@ -1,0 +1,33 @@
+<svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="card" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+<filter id="blur"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="2"></feGaussianBlur></filter>
+<filter id="cut" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="-7" stdDeviation="9" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+
+<filter id="ds" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".28"></feDropShadow></filter><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FEF08A"></stop><stop offset="1" stop-color="#FACC15"></stop></linearGradient></defs><rect width="1080" height="1080" fill="url(#bg)"></rect><text x="540" y="96" text-anchor="middle" font-family="M" font-weight="800" font-size="50" fill="#1B1B3A" letter-spacing="1">VEDHA NURSERY &amp; PRIMARY SCHOOL</text>
+<text x="540" y="140" text-anchor="middle" font-family="M" font-weight="700" font-size="24" fill="#B91C1C" letter-spacing="11">PERNAMBUT</text><g transform="translate(250 560) rotate(-8)" filter="url(#ds)"><rect x="-150" y="-280" width="300" height="560" rx="44" fill="#1B1B3A"></rect><rect x="-132" y="-262" width="264" height="524" rx="30" fill="#E0F2FE"></rect>
+<rect x="-70" y="-30" width="140" height="120" rx="20" fill="#F59E0B"></rect><path d="M-40 -30 v-40 a40 40 0 0 1 80 0 v40" stroke="#F59E0B" stroke-width="22" fill="none"></path><circle cx="0" cy="26" r="16" fill="#1B1B3A"></circle><rect x="-6" y="26" width="12" height="34" rx="6" fill="#1B1B3A"></rect></g>
+<text x="730" y="270" text-anchor="middle" font-family="F_OI" font-weight="400" font-size="50" fill="#1D4ED8" data-k="0">பாதுகாப்பான</text><text x="730" y="340" text-anchor="middle" font-family="F_OI" font-weight="400" font-size="50" fill="#1D4ED8" data-k="1">இணைய தினம்</text>
+<text x="730" y="410" text-anchor="middle" font-family="M" font-weight="800" font-size="38" fill="#1B1B3A" data-k="2">SAFER INTERNET DAY</text>
+<g filter="url(#ds)"><rect x="490" y="450" width="500" height="220" rx="30" fill="#1B1B3A"></rect></g>
+<text x="740" y="530" text-anchor="middle" font-family="M" font-weight="800" font-size="62" fill="#FACC15" data-k="3">THINK</text><text x="740" y="590" text-anchor="middle" font-family="M" font-weight="800" font-size="40" fill="#fff" data-k="4">before you</text><text x="740" y="646" text-anchor="middle" font-family="M" font-weight="800" font-size="62" fill="#FACC15" data-k="5">CLICK</text>
+<text x="740" y="740" text-anchor="middle" font-family="M" font-weight="800" font-size="36" fill="#1B1B3A" data-k="6">Ask Amma or Appa first.</text><text x="740" y="790" text-anchor="middle" font-family="M" font-weight="700" font-size="32" fill="#1B1B3A" data-k="7">Never share your name,</text><text x="740" y="832" text-anchor="middle" font-family="M" font-weight="700" font-size="32" fill="#1B1B3A" data-k="8">photo or address online.</text>
+<text x="740" y="900" text-anchor="middle" font-family="AC" font-weight="800" font-size="44" fill="#B91C1C" style="font-stretch:78%" data-k="9">முதலில் பெற்றோரிடம் கேளுங்கள்</text>
+
+<text x="540" y="1000" text-anchor="middle" font-family="M" font-weight="700" font-size="21" fill="#1B1B3A" letter-spacing="5">SCHOOL OF KNOWLEDGE &amp; WISDOM</text>
+<g font-family="M" font-weight="500" font-size="22" fill="#1B1B3A">
+ <g transform="translate(318 1022)"><circle cx="15" cy="15" r="15" fill="#1877F2"></circle><path d="M17.5 24 v-7.5 h2.6 l.4-3 h-3 v-1.9 c0-.9.3-1.5 1.5-1.5 h1.6 v-2.7 c-.3 0-1.2-.1-2.3-.1 -2.3 0-3.9 1.4-3.9 4 v2.2 h-2.6 v3 h2.6 V24Z" fill="#fff"></path></g>
+ <text x="356" y="1042">vedhaschool1985</text>
+ <g transform="translate(570 1022)"><rect width="30" height="30" rx="9" fill="#D6297B"></rect><rect x="7" y="7" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2.2"></rect><circle cx="15" cy="15" r="3.8" fill="none" stroke="#fff" stroke-width="2.2"></circle><circle cx="20.3" cy="9.7" r="1.3" fill="#fff"></circle></g>
+ <text x="608" y="1042">vedhaschool</text>
+</g>
+<image href="LOGO" x="46" y="958" width="112" height="93"></image>
+<g transform="translate(908 935) rotate(-4)" filter="url(#card)">
+ <rect width="128" height="122" rx="14" fill="#FFFFFF"></rect>
+ <path d="M0 14 a14 14 0 0 1 14-14 h100 a14 14 0 0 1 14 14 v22 h-128Z" fill="#C8202F"></path>
+ <text x="64" y="26" text-anchor="middle" font-family="M" font-weight="700" font-size="15" fill="#fff" letter-spacing="1.5" data-k="10">FEBRUARY</text>
+ <text x="64" y="94" text-anchor="middle" font-family="M" font-weight="800" font-size="58" fill="#13294B" data-k="11">9</text>
+ <text x="64" y="114" text-anchor="middle" font-family="M" font-weight="700" font-size="14" fill="#C8202F" letter-spacing="3" data-k="12">2027</text>
+ <rect x="30" y="-8" width="8" height="18" rx="4" fill="#8A93A6"></rect><rect x="90" y="-8" width="8" height="18" rx="4" fill="#8A93A6"></rect>
+</g></svg>
