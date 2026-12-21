@@ -9,8 +9,8 @@
 <circle cx="300" cy="610" r="140" fill="url(#sun)"></circle>
 <text x="540" y="96" text-anchor="middle" font-family="M" font-weight="800" font-size="50" fill="#6A1E08" letter-spacing="1">VEDHA NURSERY &amp; PRIMARY SCHOOL</text>
 <text x="540" y="140" text-anchor="middle" font-family="M" font-weight="700" font-size="24" fill="#FFFFFF" letter-spacing="11">PERNAMBUT</text>
-<text x="540" y="245" text-anchor="middle" font-family="AT" font-weight="800" font-size="94" fill="#6A1E08" data-k="0">உழவர் திருநாள்</text>
-<text x="540" y="338" text-anchor="middle" font-family="AT" font-weight="800" font-size="58" fill="#FFFFFF" data-k="1">நல்வாழ்த்துக்கள்</text>
+<text x="540" y="245" text-anchor="middle" font-family="F_UD" font-weight="400" font-size="101.5" fill="#6A1E08" data-k="0">உழவர் திருநாள்</text>
+<text x="540" y="338" text-anchor="middle" font-family="F_UD" font-weight="400" font-size="62.6" fill="#FFFFFF" data-k="1">நல்வாழ்த்துக்கள்</text>
 <text x="540" y="398" text-anchor="middle" font-family="M" font-weight="700" font-style="italic" font-size="30" fill="#6A1E08" data-k="2">Thank you, farmers – the hands that feed us</text>
 <g filter="url(#cut)"><path d="M0 660 C220 620 440 650 640 640 C820 630 960 620 1080 640 L1080 1080 L0 1080Z" fill="#9CCB4A"></path></g>
 <g fill="#2A1608" transform="translate(760 600)">
