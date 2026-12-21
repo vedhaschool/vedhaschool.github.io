@@ -1,0 +1,44 @@
+<svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="card" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+<filter id="blur"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="2"></feGaussianBlur></filter>
+<filter id="cut" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="-7" stdDeviation="9" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0 H0 V36" fill="none" stroke="#BFD6F2" stroke-width="1.5"></path></pattern>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0B1F4D" flood-opacity=".3"></feDropShadow></filter></defs><rect width="1080" height="1080" fill="#E8F1FC"></rect><rect width="1080" height="1080" fill="url(#grid)"></rect>
+<text x="540" y="96" text-anchor="middle" font-family="M" font-weight="800" font-size="50" fill="#13294B" letter-spacing="1">VEDHA NURSERY &amp; PRIMARY SCHOOL</text>
+<text x="540" y="140" text-anchor="middle" font-family="M" font-weight="700" font-size="24" fill="#B5410F" letter-spacing="11">PERNAMBUT</text>
+<g filter="url(#sh)"><rect x="160" y="190" width="760" height="690" rx="22" fill="#FFFFFF"></rect></g>
+<rect x="160" y="190" width="760" height="130" rx="22" fill="#13294B"></rect><rect x="160" y="290" width="760" height="30" fill="#13294B"></rect>
+<text x="540" y="250" text-anchor="middle" font-family="M" font-weight="800" font-size="40" fill="#FFFFFF" letter-spacing="3" data-k="0">VEDHA REPORT CARD</text>
+<text x="540" y="298" text-anchor="middle" font-family="M" font-weight="700" font-size="24" fill="#FFC23A" data-k="1">What your child gets with us</text>
+<text x="220" y="374" font-family="M" font-weight="800" font-size="20" fill="#8A97B0" letter-spacing="2" data-k="2">SUBJECT</text><text x="820" y="374" text-anchor="middle" font-family="M" font-weight="800" font-size="20" fill="#8A97B0" letter-spacing="2" data-k="3">GRADE</text>
+<line x1="200" y1="468" x2="880" y2="468" stroke="#D9E3F0" stroke-width="2"></line>
+<text x="220" y="426" font-family="M" font-weight="800" font-size="30" fill="#13294B" data-k="4">Activity based learning</text>
+<text x="220" y="458" font-family="AC" font-weight="700" style="font-stretch:85%" font-size="26" fill="#5A6B8C" data-k="5">செயல்வழிக் கற்றல்</text>
+<g transform="translate(820 432) rotate(-8)"><circle r="30" fill="none" stroke="#D62828" stroke-width="4"></circle><text y="11" text-anchor="middle" font-family="IS16" font-size="34" fill="#D62828" data-k="6">A+</text></g><line x1="200" y1="554" x2="880" y2="554" stroke="#D9E3F0" stroke-width="2"></line>
+<text x="220" y="512" font-family="M" font-weight="800" font-size="30" fill="#13294B" data-k="7">Spoken English, LKG to V</text>
+<text x="220" y="544" font-family="AC" font-weight="700" style="font-stretch:85%" font-size="26" fill="#5A6B8C" data-k="8">ஆங்கிலப் பேச்சுப் பயிற்சி</text>
+<g transform="translate(820 518) rotate(-8)"><circle r="30" fill="none" stroke="#D62828" stroke-width="4"></circle><text y="11" text-anchor="middle" font-family="IS16" font-size="34" fill="#D62828" data-k="9">A+</text></g><line x1="200" y1="640" x2="880" y2="640" stroke="#D9E3F0" stroke-width="2"></line>
+<text x="220" y="598" font-family="M" font-weight="800" font-size="30" fill="#13294B" data-k="10">Karate &amp; sports</text>
+<text x="220" y="630" font-family="AC" font-weight="700" style="font-stretch:85%" font-size="26" fill="#5A6B8C" data-k="11">கராத்தே &amp; விளையாட்டு</text>
+<g transform="translate(820 604) rotate(-8)"><circle r="30" fill="none" stroke="#D62828" stroke-width="4"></circle><text y="11" text-anchor="middle" font-family="IS16" font-size="34" fill="#D62828" data-k="12">A+</text></g><line x1="200" y1="726" x2="880" y2="726" stroke="#D9E3F0" stroke-width="2"></line>
+<text x="220" y="684" font-family="M" font-weight="800" font-size="30" fill="#13294B" data-k="13">Homework updates every day</text>
+<text x="220" y="716" font-family="AC" font-weight="700" style="font-stretch:85%" font-size="26" fill="#5A6B8C" data-k="14">தினசரி வீட்டுப்பாட தகவல்</text>
+<g transform="translate(820 690) rotate(-8)"><circle r="30" fill="none" stroke="#D62828" stroke-width="4"></circle><text y="11" text-anchor="middle" font-family="IS16" font-size="34" fill="#D62828" data-k="15">A+</text></g><line x1="200" y1="812" x2="880" y2="812" stroke="#D9E3F0" stroke-width="2"></line>
+<text x="220" y="770" font-family="M" font-weight="800" font-size="30" fill="#13294B" data-k="16">42 years of caring teachers</text>
+<text x="220" y="802" font-family="AC" font-weight="700" style="font-stretch:85%" font-size="26" fill="#5A6B8C" data-k="17">42 ஆண்டு அனுபவம்</text>
+<g transform="translate(820 776) rotate(-8)"><circle r="30" fill="none" stroke="#D62828" stroke-width="4"></circle><text y="11" text-anchor="middle" font-family="IS16" font-size="34" fill="#D62828" data-k="18">A+</text></g>
+<rect x="230" y="852" width="620" height="62" rx="31" fill="#FFC23A"></rect>
+<text x="540" y="894" text-anchor="middle" font-family="M" font-weight="800" font-size="30" fill="#13294B" data-k="19">ADMISSIONS 2027–28 · LKG to STD V</text>
+<text x="540" y="942" text-anchor="middle" font-family="M" font-weight="500" font-style="italic" font-size="22" fill="#13294B" data-k="20">Visit our school office or message us on Facebook / Instagram</text>
+<rect x="0" y="960" width="1080" height="120" fill="#13294B"></rect>
+<text x="540" y="1000" text-anchor="middle" font-family="M" font-weight="700" font-size="21" fill="#FFC23A" letter-spacing="5">SCHOOL OF KNOWLEDGE &amp; WISDOM</text>
+<g font-family="M" font-weight="500" font-size="22" fill="#FFFFFF">
+ <g transform="translate(318 1022)"><circle cx="15" cy="15" r="15" fill="#1877F2"></circle><path d="M17.5 24 v-7.5 h2.6 l.4-3 h-3 v-1.9 c0-.9.3-1.5 1.5-1.5 h1.6 v-2.7 c-.3 0-1.2-.1-2.3-.1 -2.3 0-3.9 1.4-3.9 4 v2.2 h-2.6 v3 h2.6 V24Z" fill="#fff"></path></g>
+ <text x="356" y="1042">vedhaschool1985</text>
+ <g transform="translate(570 1022)"><rect width="30" height="30" rx="9" fill="#D6297B"></rect><rect x="7" y="7" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2.2"></rect><circle cx="15" cy="15" r="3.8" fill="none" stroke="#fff" stroke-width="2.2"></circle><circle cx="20.3" cy="9.7" r="1.3" fill="#fff"></circle></g>
+ <text x="608" y="1042">vedhaschool</text>
+</g>
+<image href="LOGO" x="46" y="958" width="112" height="93"></image>
+</svg>
