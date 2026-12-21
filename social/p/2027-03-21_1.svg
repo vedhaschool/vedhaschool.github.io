@@ -1,0 +1,31 @@
+<svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="card" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+<filter id="blur"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="2"></feGaussianBlur></filter>
+<filter id="cut" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="-7" stdDeviation="9" flood-color="#000" flood-opacity=".35"></feDropShadow></filter>
+
+<filter id="ds" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#000" flood-opacity=".28"></feDropShadow></filter><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCFCE7"></stop><stop offset="1" stop-color="#86EFAC"></stop></linearGradient></defs><rect width="1080" height="1080" fill="url(#bg)"></rect><rect x="0" y="800" width="1080" height="160" fill="#65A30D"></rect><text x="540" y="96" text-anchor="middle" font-family="M" font-weight="800" font-size="50" fill="#14532D" letter-spacing="1">VEDHA NURSERY &amp; PRIMARY SCHOOL</text>
+<text x="540" y="140" text-anchor="middle" font-family="M" font-weight="700" font-size="24" fill="#B45309" letter-spacing="11">PERNAMBUT</text>
+<text x="540" y="240" text-anchor="middle" font-family="AC" font-weight="800" font-size="76" fill="#14532D" style="font-stretch:122%" data-k="0">உலக வன தினம்</text><text x="540" y="305" text-anchor="middle" font-family="M" font-weight="800" font-size="38" fill="#B45309" data-k="1">INTERNATIONAL DAY OF FORESTS</text>
+<g transform="translate(140 720) scale(1.25)"><rect x="-16" y="-10" width="32" height="130" rx="8" fill="#7C4A21"></rect><circle cx="0" cy="-90" r="100" fill="#16A34A"></circle><circle cx="-70" cy="-40" r="70" fill="#16A34A"></circle><circle cx="70" cy="-40" r="70" fill="#16A34A"></circle></g><g transform="translate(360 740) scale(0.95)"><rect x="-16" y="-10" width="32" height="130" rx="8" fill="#7C4A21"></rect><circle cx="0" cy="-90" r="100" fill="#22C55E"></circle><circle cx="-70" cy="-40" r="70" fill="#22C55E"></circle><circle cx="70" cy="-40" r="70" fill="#22C55E"></circle></g><g transform="translate(940 720) scale(1.25)"><rect x="-16" y="-10" width="32" height="130" rx="8" fill="#7C4A21"></rect><circle cx="0" cy="-90" r="100" fill="#16A34A"></circle><circle cx="-70" cy="-40" r="70" fill="#16A34A"></circle><circle cx="70" cy="-40" r="70" fill="#16A34A"></circle></g><g transform="translate(730 740) scale(0.95)"><rect x="-16" y="-10" width="32" height="130" rx="8" fill="#7C4A21"></rect><circle cx="0" cy="-90" r="100" fill="#15803D"></circle><circle cx="-70" cy="-40" r="70" fill="#15803D"></circle><circle cx="70" cy="-40" r="70" fill="#15803D"></circle></g>
+<g filter="url(#ds)"><circle cx="540" cy="560" r="170" fill="#14532D"></circle></g>
+<text x="540" y="520" text-anchor="middle" font-family="M" font-weight="800" font-size="46" fill="#fff" data-k="2">One child,</text><text x="540" y="580" text-anchor="middle" font-family="M" font-weight="800" font-size="54" fill="#FDE047" data-k="3">one tree</text><text x="540" y="634" text-anchor="middle" font-family="AC" font-weight="800" font-size="34" fill="#FFFFFF" style="font-stretch:78%" data-k="4">ஒரு குழந்தை, ஒரு மரம்</text>
+<text x="540" y="870" text-anchor="middle" font-family="M" font-weight="800" font-size="34" fill="#fff" data-k="5">Plant a tree today, give shade to tomorrow</text><text x="540" y="920" text-anchor="middle" font-family="M" font-weight="700" font-size="28" fill="#fff" data-k="6">Tree planting at our school</text>
+
+<text x="540" y="1000" text-anchor="middle" font-family="M" font-weight="700" font-size="21" fill="#14532D" letter-spacing="5">SCHOOL OF KNOWLEDGE &amp; WISDOM</text>
+<g font-family="M" font-weight="500" font-size="22" fill="#14532D">
+ <g transform="translate(318 1022)"><circle cx="15" cy="15" r="15" fill="#1877F2"></circle><path d="M17.5 24 v-7.5 h2.6 l.4-3 h-3 v-1.9 c0-.9.3-1.5 1.5-1.5 h1.6 v-2.7 c-.3 0-1.2-.1-2.3-.1 -2.3 0-3.9 1.4-3.9 4 v2.2 h-2.6 v3 h2.6 V24Z" fill="#fff"></path></g>
+ <text x="356" y="1042">vedhaschool1985</text>
+ <g transform="translate(570 1022)"><rect width="30" height="30" rx="9" fill="#D6297B"></rect><rect x="7" y="7" width="16" height="16" rx="5" fill="none" stroke="#fff" stroke-width="2.2"></rect><circle cx="15" cy="15" r="3.8" fill="none" stroke="#fff" stroke-width="2.2"></circle><circle cx="20.3" cy="9.7" r="1.3" fill="#fff"></circle></g>
+ <text x="608" y="1042">vedhaschool</text>
+</g>
+<image href="LOGO" x="46" y="958" width="112" height="93"></image>
+<g transform="translate(908 935) rotate(-4)" filter="url(#card)">
+ <rect width="128" height="122" rx="14" fill="#FFFFFF"></rect>
+ <path d="M0 14 a14 14 0 0 1 14-14 h100 a14 14 0 0 1 14 14 v22 h-128Z" fill="#C8202F"></path>
+ <text x="64" y="26" text-anchor="middle" font-family="M" font-weight="700" font-size="15" fill="#fff" letter-spacing="1.5" data-k="7">MARCH</text>
+ <text x="64" y="94" text-anchor="middle" font-family="M" font-weight="800" font-size="58" fill="#13294B" data-k="8">21</text>
+ <text x="64" y="114" text-anchor="middle" font-family="M" font-weight="700" font-size="14" fill="#C8202F" letter-spacing="3" data-k="9">2027</text>
+ <rect x="30" y="-8" width="8" height="18" rx="4" fill="#8A93A6"></rect><rect x="90" y="-8" width="8" height="18" rx="4" fill="#8A93A6"></rect>
+</g></svg>
