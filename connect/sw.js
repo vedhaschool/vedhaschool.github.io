@@ -1,5 +1,5 @@
 /* Vedha Connect install test: fresh copy first, saved copy if the internet is slow or off. */
-const C = 'vc-test-2', F = ['./', 'sora.woff2', 'icon-192.png', 'manifest.json'];
+const C = 'vc-test-3', F = ['./', 'sora.woff2', 'anek-ta.woff2', 'anek-la.woff2', 'lilita.woff2', 'school.jpg', 'icon-192.png', 'manifest.json'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(F))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('vc-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
