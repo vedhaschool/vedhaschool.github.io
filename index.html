@@ -43,9 +43,35 @@ html,body{background:#0E1532}
 <div id="splash"><div class="bx"><svg width="210" height="210" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="66" fill="none" stroke="#1d2550" stroke-width="6"/><circle cx="75" cy="75" r="66" fill="none" stroke="#00E5FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="120 300"/><circle cx="141" cy="75" r="6" fill="#FFB23A"/></svg><img src="apple-touch-icon.png" alt=""></div><div class="bn">Vedha<span>One</span></div><div class="bt" id="bt"><span>Opening VedhaOne…</span><span>Getting your day ready…</span><span>Almost ready</span></div><div class="bd"><i></i><i></i><i></i></div><div id="lnMsg" style="display:none;max-width:300px;text-align:center;font:700 15px Nunito,system-ui,sans-serif;color:#AEB6D9;padding:0 16px"></div><button id="lnRetry" onclick="window.vhRetry&&window.vhRetry()" style="display:none;border:0;border-radius:14px;padding:12px 22px;font:900 16px Nunito,system-ui,sans-serif;background:#00E5FF;color:#04121F">Try again</button><div id="msg">Please open your own VedhaOne link once (the one Mr. Vinoth (Admin) sent you). After that, this icon opens your app.</div></div>
 <div id="pa"></div><style id="pg"></style>
 <script>
+/* Phone notifications: the app asks (vh-push), this page talks to the phone. Nothing happens on a phone until its owner taps Turn on. */
+(function () {
+  var Q = location.search, nt = /(?:^|[?&])nt=1(?:&|$)/.test(Q), go = (/(?:^|[?&])go=([a-z]{2,12})(?:&|$)/.exec(Q) || [])[1] || '';
+  var goog = function (o) { return /\.googleusercontent\.com$/.test(String(o).replace(/^https:\/\//, '.')); }, app = null, appO = '';
+  var un = function (s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); var b = atob(s + '==='.slice((s.length + 3) % 4)), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+  var same = function (s, k) { try { var a = new Uint8Array(s.options.applicationServerKey), b = un(k); return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); } catch (e) { return false; } };
+  var open = function (p) { if (app && p) try { app.postMessage({ t: 'vh-open', p: p }, appO); } catch (e) {} };
+  addEventListener('message', function (ev) {
+    var d = ev.data || {}; if (!goog(ev.origin)) return;
+    if (d.t === 'vh-ready' || d.t === 'vh-push') { app = ev.source; appO = ev.origin; if (d.t === 'vh-ready' && go) { open(go); go = ''; } }
+    if (d.t !== 'vh-push') return;
+    var sup = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+    var say = function (o) { o.t = 'vh-push-r'; o.q = d.q; o.nt = nt; o.sup = sup; o.perm = sup ? Notification.permission : 'no'; try { ev.source.postMessage(o, ev.origin); } catch (e) {} };
+    if (!sup) return say({});
+    var reg = function () { return navigator.serviceWorker.ready.then(function (r) { return r.pushManager; }); }, js = function (s) { return s ? s.toJSON() : null; };
+    if (d.q === 'state') reg().then(function (m) { return m.getSubscription(); }).then(function (s) { say({ sub: js(s) }); }, function (e) { say({ err: String(e && e.message || e) }); });
+    else if (d.q === 'on') Notification.requestPermission().then(function (p) {
+      if (p !== 'granted') return say({ sub: null });
+      return reg().then(function (m) { return m.getSubscription().then(function (s) { if (s && same(s, d.key)) return s; return (s ? s.unsubscribe() : Promise.resolve()).then(function () { return m.subscribe({ userVisibleOnly: true, applicationServerKey: un(d.key) }); }); }); }).then(function (s) { say({ sub: js(s) }); });
+    }).catch(function (e) { say({ err: String(e && e.message || e) }); });
+    else if (d.q === 'off') reg().then(function (m) { return m.getSubscription(); }).then(function (s) { return s ? s.unsubscribe() : 0; }).then(function () { say({ sub: null }); }, function (e) { say({ err: String(e && e.message || e) }); });
+  });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (ev) { if (ev.data && ev.data.t === 'vh-open') open(String(ev.data.p || '').replace(/[^a-z]/g, '')); });
+})();
+</script>
+<script>
 /* The VedhaOne Android app (APK) opens this page with ?from=apk. Only there: the phone's Back button goes back inside VedhaOne, one page at a time. Other phones are not changed. */
 (function () {
-  var on = /(?:^|[?&])from=apk(?:&|$)/.test(location.search); try { if (on) sessionStorage.setItem('vhApk', '1'); else on = sessionStorage.getItem('vhApk') === '1'; } catch (e) {}
+  var on = /(?:^|[?&])from=apk(?:&|$)/.test(location.search) || /^android-app:\/\/in\.vedhaschool\.vedhaone(?:\/|$)/.test(document.referrer); try { if (on) sessionStorage.setItem('vhApk', '1'); else on = sessionStorage.getItem('vhApk') === '1'; } catch (e) {}
   if (!on) return; window.vhApk = true;
   var guard = false, hold = 0, wait = 0;
   var arm = function () { if (guard) return; try { history.pushState({ vhb: 1 }, ''); guard = true; } catch (e) {} };
