@@ -1,0 +1,14 @@
+[
+ {
+  "relation": [
+   "delegate_permission/common.handle_all_urls"
+  ],
+  "target": {
+   "namespace": "android_app",
+   "package_name": "in.vedhaschool.vedhaone",
+   "sha256_cert_fingerprints": [
+    "F4:35:DB:42:FC:64:89:38:A7:98:83:18:6E:B9:FA:CA:86:A2:4C:8E:AE:F5:81:D0:A5:8F:D8:28:EB:B9:6A:C0"
+   ]
+  }
+ }
+]

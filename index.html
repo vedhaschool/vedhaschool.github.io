@@ -43,6 +43,27 @@ html,body{background:#0E1532}
 <div id="splash"><div class="bx"><svg width="210" height="210" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="66" fill="none" stroke="#1d2550" stroke-width="6"/><circle cx="75" cy="75" r="66" fill="none" stroke="#00E5FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="120 300"/><circle cx="141" cy="75" r="6" fill="#FFB23A"/></svg><img src="apple-touch-icon.png" alt=""></div><div class="bn">Vedha<span>One</span></div><div class="bt" id="bt"><span>Opening VedhaOne…</span><span>Getting your day ready…</span><span>Almost ready</span></div><div class="bd"><i></i><i></i><i></i></div><div id="lnMsg" style="display:none;max-width:300px;text-align:center;font:700 15px Nunito,system-ui,sans-serif;color:#AEB6D9;padding:0 16px"></div><button id="lnRetry" onclick="window.vhRetry&&window.vhRetry()" style="display:none;border:0;border-radius:14px;padding:12px 22px;font:900 16px Nunito,system-ui,sans-serif;background:#00E5FF;color:#04121F">Try again</button><div id="msg">Please open your own VedhaOne link once (the one Mr. Vinoth (Admin) sent you). After that, this icon opens your app.</div></div>
 <div id="pa"></div><style id="pg"></style>
 <script>
+/* The VedhaOne Android app (APK) opens this page with ?from=apk. Only there: the phone's Back button goes back inside VedhaOne, one page at a time. Other phones are not changed. */
+(function () {
+  var on = /(?:^|[?&])from=apk(?:&|$)/.test(location.search); try { if (on) sessionStorage.setItem('vhApk', '1'); else on = sessionStorage.getItem('vhApk') === '1'; } catch (e) {}
+  if (!on) return; window.vhApk = true;
+  var guard = false, hold = 0, wait = 0;
+  var arm = function () { if (guard) return; try { history.pushState({ vhb: 1 }, ''); guard = true; } catch (e) {} };
+  var ask = function () { var n = 0; try { var w = document.getElementById('app').contentWindow; for (var i = 0; i < w.frames.length; i++) { try { w.frames[i].postMessage({ t: 'vh-back' }, '*'); n++; for (var j = 0; j < w.frames[i].frames.length; j++) w.frames[i].frames[j].postMessage({ t: 'vh-back' }, '*'); } catch (e) {} } } catch (e) {} return n; };
+  var note = function (t) { var d = document.createElement('div'); d.setAttribute('role', 'status'); d.textContent = t; d.style.cssText = 'position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translateX(-50%);z-index:90;width:max-content;max-width:86%;box-sizing:border-box;background:#F2F4FF;color:#0A0F24;font:800 16px Nunito,system-ui,sans-serif;text-align:center;border-radius:14px;padding:12px 16px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.45)'; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2300); };
+  /* Chrome counts the extra step only after the person has touched the page once */
+  setInterval(function () { if (!guard && Date.now() > hold && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) arm(); }, 300);
+  addEventListener('popstate', function () {
+    guard = false; var v = document.getElementById('vimg');
+    if (v && v.style.display === 'flex') { document.getElementById('vimgC').click(); arm(); return; }
+    clearTimeout(wait); wait = setTimeout(arm, 900); ask();
+  });
+  addEventListener('message', function (ev) {
+    if (!/\.googleusercontent\.com$/.test(String(ev.origin).replace(/^https:\/\//, '.')) || !ev.data || ev.data.t !== 'vh-backed') return;
+    clearTimeout(wait); if (ev.data.n) { arm(); return; }
+    hold = Date.now() + 2300; note('Press Back once more to close VedhaOne');
+  });
+})();
 (function () {
   /* iPhone/iPad: no manifest, so 'Add to Home Screen' keeps this person's own link. Other devices: manifest for Install app. */
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -75,7 +96,7 @@ html,body{background:#0E1532}
   var load = function () {
     tries++; up = 0; ready = 0; clearTimeout(tUp); clearTimeout(tReady);
     showSplash(tries > 1 ? 'Still connecting… (try ' + tries + ')' : '');
-    f.src = EXEC + '?' + keep + (tries > 1 ? '&r=' + Date.now() : '');
+    var u = EXEC + '?' + keep + (tries > 1 ? '&r=' + Date.now() : ''); if (window.vhApk && f.src) { try { f.contentWindow.location.replace(u); } catch (e) { f.src = u; } } else f.src = u;
     tUp = setTimeout(function () { if (up) return; if (tries < 3) load(); else giveUp(); }, tries > 1 ? 20000 : 15000);
   };
   var armReady = function () { clearTimeout(tReady); tReady = setTimeout(function () { if (ready) return; if (tries < 2) load(); else hideSplash(); }, 40000); };
