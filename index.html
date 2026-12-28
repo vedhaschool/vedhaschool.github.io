@@ -55,13 +55,13 @@ html,body{background:#0E1532}
     if (d.t === 'vh-ready' || d.t === 'vh-push') { app = ev.source; appO = ev.origin; if (d.t === 'vh-ready' && go) { open(go); go = ''; } }
     if (d.t !== 'vh-push') return;
     var sup = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
-    var say = function (o) { o.t = 'vh-push-r'; o.q = d.q; o.nt = nt; o.sup = sup; o.perm = sup ? Notification.permission : 'no'; try { ev.source.postMessage(o, ev.origin); } catch (e) {} };
+    var say = function (o) { o.t = 'vh-push-r'; o.q = d.q; o.nt = nt; o.sup = sup; o.perm = o.perm || (sup ? Notification.permission : 'no'); try { ev.source.postMessage(o, ev.origin); } catch (e) {} };
     if (!sup) return say({});
     var reg = function () { return navigator.serviceWorker.ready.then(function (r) { return r.pushManager; }); }, js = function (s) { return s ? s.toJSON() : null; };
-    if (d.q === 'state') reg().then(function (m) { return m.getSubscription(); }).then(function (s) { say({ sub: js(s) }); }, function (e) { say({ err: String(e && e.message || e) }); });
+    if (d.q === 'state') reg().then(function (m) { return Promise.all([m.getSubscription(), m.permissionState({ userVisibleOnly: true }).catch(function () { return ''; }), caches.open('vh-push').then(function (c) { return c.match('last'); }).then(function (r) { return r ? r.json() : null; }).catch(function () { return null; })]); }).then(function (z) { say({ last: z[2], sub: js(z[0]), perm: { granted: 'granted', denied: 'denied', prompt: 'default' }[z[1]] }); }, function (e) { say({ err: String(e && e.message || e) }); });
     else if (d.q === 'on') Notification.requestPermission().then(function (p) {
-      if (p !== 'granted') return say({ sub: null });
-      return reg().then(function (m) { return m.getSubscription().then(function (s) { if (s && same(s, d.key)) return s; return (s ? s.unsubscribe() : Promise.resolve()).then(function () { return m.subscribe({ userVisibleOnly: true, applicationServerKey: un(d.key) }); }); }); }).then(function (s) { say({ sub: js(s) }); });
+      if (p !== 'granted') return say({ sub: null, perm: p });
+      return reg().then(function (m) { return m.getSubscription().then(function (s) { if (s && same(s, d.key)) return s; return (s ? s.unsubscribe() : Promise.resolve()).then(function () { return m.subscribe({ userVisibleOnly: true, applicationServerKey: un(d.key) }); }); }); }).then(function (s) { say({ sub: js(s), perm: 'granted' }); });
     }).catch(function (e) { say({ err: String(e && e.message || e) }); });
     else if (d.q === 'off') reg().then(function (m) { return m.getSubscription(); }).then(function (s) { return s ? s.unsubscribe() : 0; }).then(function () { say({ sub: null }); }, function (e) { say({ err: String(e && e.message || e) }); });
   });

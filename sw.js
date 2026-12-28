@@ -5,6 +5,7 @@ self.addEventListener('fetch', function () {});
 /* Phone notifications: shown even when VedhaOne is closed. Only phones where the owner tapped Turn on get them. */
 self.addEventListener('push', function (e) {
   var d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) {}
+  var got = Date.now(); e.waitUntil(caches.open('vh-push').then(function (c) { return c.match('last').then(function (r) { return r ? r.json() : []; }).catch(function () { return []; }).then(function (L) { L = Array.isArray(L) ? L : []; L.unshift({ t: d.t || '', at: d.at || 0, got: got }); return c.put('last', new Response(JSON.stringify(L.slice(0, 5)))); }); }).catch(function () {}));
   e.waitUntil(self.registration.showNotification(d.t || 'VedhaOne', { body: d.b || 'Open VedhaOne to see it.', icon: 'icon-192.png', badge: 'badge-96.png', tag: d.g || undefined, renotify: !!d.g, timestamp: d.at || Date.now(), vibrate: [180, 90, 180], data: { p: d.p || '' } }));
 });
 self.addEventListener('notificationclick', function (e) {
