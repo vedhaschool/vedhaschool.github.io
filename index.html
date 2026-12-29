@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>VedhaOne</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b1030">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -38,8 +38,8 @@ html,body{background:#0E1532}
 </style>
 </head>
 <body>
-<div id="vimg"><img id="vimgI" alt="Poster"><p id="vimgT">Tap Share, then choose WhatsApp (or Save Image)</p><div class="r"><button class="s" id="vimgS">Share / Save</button><button class="c" id="vimgC">Close</button></div></div>
-<div id="appw"><iframe id="app" title="VedhaOne" allow="geolocation; clipboard-write; autoplay; fullscreen"></iframe></div>
+<style>html,body{touch-action:pan-x pan-y;overflow:hidden}#vimg .r{flex-wrap:wrap}#vimg button{min-height:52px;flex:1 1 150px}#vimg .v{background:#fff!important;color:#0A0F24!important}#vimgT{white-space:pre-line}</style><div id="vimg" role="dialog" aria-label="Share or save"><img id="vimgI" alt="Poster"><p id="vimgT">Tap Share, then choose WhatsApp (or Save Image)</p><div class="r"><button class="s" id="vimgS">Share on WhatsApp</button><button class="s v" id="vimgD">Save on this phone</button><button class="c" id="vimgC">Close</button></div></div>
+<div id="appw"><iframe id="app" title="VedhaOne" allow="geolocation; clipboard-write; autoplay; fullscreen; web-share"></iframe></div>
 <div id="splash"><div class="bx"><svg width="210" height="210" viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="66" fill="none" stroke="#1d2550" stroke-width="6"/><circle cx="75" cy="75" r="66" fill="none" stroke="#00E5FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="120 300"/><circle cx="141" cy="75" r="6" fill="#FFB23A"/></svg><img src="apple-touch-icon.png" alt=""></div><div class="bn">Vedha<span>One</span></div><div class="bt" id="bt"><span>Opening VedhaOne…</span><span>Getting your day ready…</span><span>Almost ready</span></div><div class="bd"><i></i><i></i><i></i></div><div id="lnMsg" style="display:none;max-width:300px;text-align:center;font:700 15px Nunito,system-ui,sans-serif;color:#AEB6D9;padding:0 16px"></div><button id="lnRetry" onclick="window.vhRetry&&window.vhRetry()" style="display:none;border:0;border-radius:14px;padding:12px 22px;font:900 16px Nunito,system-ui,sans-serif;background:#00E5FF;color:#04121F">Try again</button><div id="msg">Please open your own VedhaOne link once (the one Mr. Vinoth (Admin) sent you). After that, this icon opens your app.</div></div>
 <div id="pa"></div><style id="pg"></style>
 <script>
@@ -89,7 +89,7 @@ html,body{background:#0E1532}
 /* The VedhaOne Android app (APK) opens this page with ?from=apk. Only there: the phone's Back button goes back inside VedhaOne, one page at a time. Other phones are not changed. */
 (function () {
   var on = /(?:^|[?&])from=apk(?:&|$)/.test(location.search) || /^android-app:\/\/in\.vedhaschool\.vedhaone(?:\/|$)/.test(document.referrer); try { if (on) sessionStorage.setItem('vhApk', '1'); else on = sessionStorage.getItem('vhApk') === '1'; } catch (e) {}
-  if (!on) return; window.vhApk = true;
+  if (on) window.vhApk = true; else if (!/Android/i.test(navigator.userAgent)) return; window.vhBk = true; /* 29 Dec: Back works like this on every Android phone, not only in the APK */
   var guard = false, hold = 0, wait = 0;
   var arm = function () { if (guard) return; try { history.pushState({ vhb: 1 }, ''); guard = true; } catch (e) {} };
   var ask = function () { var n = 0; try { var w = document.getElementById('app').contentWindow; for (var i = 0; i < w.frames.length; i++) { try { w.frames[i].postMessage({ t: 'vh-back' }, '*'); n++; for (var j = 0; j < w.frames[i].frames.length; j++) w.frames[i].frames[j].postMessage({ t: 'vh-back' }, '*'); } catch (e) {} } } catch (e) {} return n; };
@@ -139,7 +139,7 @@ html,body{background:#0E1532}
   var load = function () {
     tries++; up = 0; ready = 0; clearTimeout(tUp); clearTimeout(tReady);
     showSplash(tries > 1 ? 'Still connecting… (try ' + tries + ')' : '');
-    var u = EXEC + '?' + keep + (tries > 1 ? '&r=' + Date.now() : ''); if (window.vhApk && f.src) { try { f.contentWindow.location.replace(u); } catch (e) { f.src = u; } } else f.src = u;
+    var u = EXEC + '?' + keep + (tries > 1 ? '&r=' + Date.now() : ''); if (window.vhBk && f.src) { try { f.contentWindow.location.replace(u); } catch (e) { f.src = u; } } else f.src = u;
     tUp = setTimeout(function () { if (up) return; if (tries < 3) load(); else giveUp(); }, tries > 1 ? 20000 : 15000);
   };
   var armReady = function () { clearTimeout(tReady); tReady = setTimeout(function () { if (ready) return; if (tries < 2) load(); else hideSplash(); }, 40000); };
@@ -198,21 +198,21 @@ html,body{background:#0E1532}
 <script>
 /* Pictures from the app (posters): only this outer page can open the phone's share sheet */
 (function () {
-  var box = document.getElementById('vimg'), im = document.getElementById('vimgI'), cur = null;
+  var box = document.getElementById('vimg'), im = document.getElementById('vimgI'), cur = null, ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var file = function () { var b = atob(String(cur.src).split(',')[1] || ''), u = new Uint8Array(b.length), i; for (i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); var pdf = cur.t === 'vh-file'; return new File([u], cur.name || (pdf ? 'Vedha.pdf' : 'Vedha poster.png'), { type: pdf ? 'application/pdf' : /^data:image\/jpeg/.test(cur.src) ? 'image/jpeg' : 'image/png' }); };
+  var down = function () { var f = file(), a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000); document.getElementById('vimgT').textContent = '✓ Saved. You can find it in Downloads.\n📄 ' + f.name; };
   window.addEventListener('message', function (ev) {
     if (!/\.googleusercontent\.com$/.test(String(ev.origin).replace(/^https:\/\//, '.'))) return;
     var d = ev.data || {}; var isImg = d.t === 'vh-img' && /^data:image\/(png|jpeg);base64,/.test(String(d.src || '')), isPdf = d.t === 'vh-file' && /^data:application\/pdf;base64,/.test(String(d.src || ''));
     if (!isImg && !isPdf) return;
-    cur = d; if (isImg) { im.style.display = ''; im.src = d.src; document.getElementById('vimgT').textContent = 'Tap Share, then choose WhatsApp (or Save Image)'; } else { im.style.display = 'none'; im.src = ''; document.getElementById('vimgT').textContent = '📄 ' + String(d.name || 'Document.pdf') + ' — tap Share / Save, then WhatsApp or Save to Files'; } box.style.display = 'flex';
+    cur = d; if (isImg) { im.style.display = ''; im.src = d.src; document.getElementById('vimgT').textContent = 'Your picture is ready'; } else { im.style.display = 'none'; im.src = ''; document.getElementById('vimgT').textContent = 'Your PDF is ready\n📄 ' + String(d.name || 'Document.pdf') + '\nTap Share, then choose WhatsApp. To print, choose Print there.'; }
+    var can = false; try { can = !!navigator.canShare && navigator.canShare({ files: [new File(['x'], isPdf ? 'a.pdf' : 'a.png', { type: isPdf ? 'application/pdf' : 'image/png' })] }); } catch (e) {} document.getElementById('vimgS').style.display = can ? '' : 'none'; document.getElementById('vimgD').style.display = ios ? 'none' : ''; if (ios) document.getElementById('vimgS').textContent = 'Share or save'; box.style.display = 'flex';
   });
   document.getElementById('vimgC').onclick = function () { box.style.display = 'none'; im.src = ''; cur = null; };
+  document.getElementById('vimgD').onclick = function () { if (cur) down(); };
+  /* no waiting before share(): the phone allows it only straight after the tap */
   document.getElementById('vimgS').onclick = function () {
-    if (!cur) return;
-    fetch(cur.src).then(function (r) { return r.blob(); }).then(function (b) {
-      var f = new File([b], cur.name || 'Vedha poster.png', { type: b.type || (cur.t === 'vh-file' ? 'application/pdf' : 'image/png') });
-      if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: cur.text || '' }).catch(function () {}); return; }
-      var a = document.createElement('a'); a.href = cur.src; a.download = cur.name || 'Vedha poster.png'; document.body.appendChild(a); a.click(); a.remove();
-    });
+    if (!cur) return; try { var f = file(), o = { files: [f] }; if (cur.text) { o.text = cur.text; if (!navigator.canShare(o)) delete o.text; } if (navigator.canShare && navigator.canShare(o)) { navigator.share(o).catch(function (e) { if (e && e.name !== 'AbortError') down(); }); return; } } catch (e) {} down();
   };
 })();
 </script>
