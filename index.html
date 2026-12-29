@@ -45,7 +45,7 @@ html,body{background:#0E1532}
 <script>
 /* Phone notifications: the app asks (vh-push), this page talks to the phone. Nothing happens on a phone until its owner taps Turn on. */
 (function () {
-  var Q = location.search, nt = /(?:^|[?&])nt=1(?:&|$)/.test(Q), go = (/(?:^|[?&])go=([a-z]{2,12})(?:&|$)/.exec(Q) || [])[1] || '';
+  var Q = location.search, nt = /(?:^|[?&])nt=1(?:&|$)/.test(Q), go = (/(?:^|[?&])go=([a-z]{2,12})(?:&|$)/.exec(Q) || [])[1] || '', gi = (/(?:^|[?&])gi=([\w-]{3,40})(?:&|$)/.exec(Q) || [])[1] || '';
   var goog = function (o) { return /\.googleusercontent\.com$/.test(String(o).replace(/^https:\/\//, '.')); }, app = null, appO = '';
   var un = function (s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); var b = atob(s + '==='.slice((s.length + 3) % 4)), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
   var same = function (s, k) { try { var a = new Uint8Array(s.options.applicationServerKey), b = un(k); return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); } catch (e) { return false; } };
@@ -60,10 +60,16 @@ html,body{background:#0E1532}
   var gave = {}, give = function (m) { if (!app || !m || gave[m.at]) return; gave[m.at] = 1; try { app.postMessage({ t: 'vh-in', at: m.at, x: m.x || 0 }, appO); } catch (e) {} };
   var catchUp = function () { if (!app || !('caches' in window)) return; caches.open('vh-push').then(function (c) { return c.match('last'); }).then(function (r) { return r ? r.json() : []; }).then(function (L) { (Array.isArray(L) ? L : []).slice().reverse().forEach(function (m) { if (m.x && Date.now() - m.at < 432e5) give(m); }); }).catch(function () {}); };
   document.addEventListener('visibilitychange', function () { if (!document.hidden) catchUp(); });
-  var open = function (p) { if (app && p) try { app.postMessage({ t: 'vh-open', p: p }, appO); } catch (e) {} };
+  /* the page to open after a tap on a message. It is asked again until the app says "done": the phone may still be waking up, or the app may be loading */
+  var want = null, used = {}, open = function () { if (!want || !app) return; if (Date.now() - want.at > 90000) { want = null; return; } try { app.postMessage({ t: 'vh-open', p: want.p, i: want.i }, appO); } catch (e) {} };
+  var askOpen = function (p, i, at) { p = String(p || '').replace(/[^a-z]/g, ''); if (!p || at && used[at]) return; if (at) used[at] = 1; want = { p: p, i: String(i || '').replace(/[^\w-]/g, ''), at: Date.now() }; catchUp(); [0, 500, 1500, 3500, 7000, 12000].forEach(function (ms) { setTimeout(open, ms); }); };
+  var look = function () { if (!('caches' in window)) return; caches.open('vh-push').then(function (c) { return c.match('open').then(function (r) { return r ? r.json() : null; }).then(function (o) { if (!o) return; c.delete('open'); if (Date.now() - o.at < 60000) askOpen(o.p, o.i, o.at); }); }).catch(function () {}); };
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) [0, 500, 1500].forEach(function (ms) { setTimeout(look, ms); }); });
+  addEventListener('pageshow', function () { setTimeout(look, 200); });
   addEventListener('message', function (ev) {
     var d = ev.data || {}; if (!goog(ev.origin)) return;
-    if (d.t === 'vh-ready' || d.t === 'vh-push') { if (app !== ev.source) gave = {}; app = ev.source; appO = ev.origin; if (d.t === 'vh-ready') { if (go) { open(go); go = ''; } catchUp(); } }
+    if (d.t === 'vh-ready' || d.t === 'vh-push') { if (app !== ev.source) gave = {}; app = ev.source; appO = ev.origin; if (d.t === 'vh-ready') { if (go) { askOpen(go, gi); go = ''; } else { look(); open(); } catchUp(); } }
+    if (d.t === 'vh-opened') want = null;
     if (d.t !== 'vh-push') return;
     var sup = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
     var say = function (o) { o.t = 'vh-push-r'; o.q = d.q; o.nt = nt; o.sup = sup; o.perm = o.perm || (sup ? Notification.permission : 'no'); try { ev.source.postMessage(o, ev.origin); } catch (e) {} };
@@ -76,7 +82,7 @@ html,body{background:#0E1532}
     }).catch(function (e) { say({ err: String(e && e.message || e) }); }); }, function () { say({ sub: null, perm: 'default' }); });
     else if (d.q === 'off') reg().then(function (m) { return m.getSubscription(); }).then(function (s) { return s ? s.unsubscribe() : 0; }).then(function () { say({ sub: null }); }, function (e) { say({ err: String(e && e.message || e) }); });
   });
-  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (ev) { if (ev.data && ev.data.t === 'vh-in') give(ev.data); if (ev.data && ev.data.t === 'vh-open') { catchUp(); open(String(ev.data.p || '').replace(/[^a-z]/g, '')); } });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (ev) { if (ev.data && ev.data.t === 'vh-in') give(ev.data); if (ev.data && ev.data.t === 'vh-open') askOpen(ev.data.p, ev.data.i, ev.data.at); });
 })();
 </script>
 <script>
