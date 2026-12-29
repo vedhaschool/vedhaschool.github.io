@@ -56,10 +56,14 @@ html,body{background:#0E1532}
     o.innerHTML = '<div style="width:100%;max-width:380px;box-sizing:border-box;background:#141B42;color:#fff;border:2px solid #00E5FF;border-radius:22px;padding:22px;text-align:center"><div style="font-size:22px;font-weight:900">One more tap</div><div style="font-size:17px;line-height:1.45;color:#C9D1F5;margin:8px 0 18px">Tap the button. Then the iPhone asks you. Choose Allow.</div><button data-y="1" style="display:block;width:100%;min-height:54px;border:0;border-radius:15px;background:#00E5FF;color:#04202A;font:800 18px Nunito,system-ui,sans-serif">Allow messages</button><button data-y="0" style="display:block;width:100%;min-height:50px;margin-top:10px;border:2px solid #34408A;border-radius:15px;background:transparent;color:#C9D1F5;font:800 16px Nunito,system-ui,sans-serif">Not now</button></div>';
     o.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-y]'); if (!b) return; o.remove(); if (b.dataset.y === '1') yes(); else no(); }); document.body.appendChild(o);
   };
+  /* changes that came with a message: each one is given to the app once. Messages that came while the app was closed or asleep are given when it opens */
+  var gave = {}, give = function (m) { if (!app || !m || gave[m.at]) return; gave[m.at] = 1; try { app.postMessage({ t: 'vh-in', at: m.at, x: m.x || 0 }, appO); } catch (e) {} };
+  var catchUp = function () { if (!app || !('caches' in window)) return; caches.open('vh-push').then(function (c) { return c.match('last'); }).then(function (r) { return r ? r.json() : []; }).then(function (L) { (Array.isArray(L) ? L : []).slice().reverse().forEach(function (m) { if (m.x && Date.now() - m.at < 432e5) give(m); }); }).catch(function () {}); };
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) catchUp(); });
   var open = function (p) { if (app && p) try { app.postMessage({ t: 'vh-open', p: p }, appO); } catch (e) {} };
   addEventListener('message', function (ev) {
     var d = ev.data || {}; if (!goog(ev.origin)) return;
-    if (d.t === 'vh-ready' || d.t === 'vh-push') { app = ev.source; appO = ev.origin; if (d.t === 'vh-ready' && go) { open(go); go = ''; } }
+    if (d.t === 'vh-ready' || d.t === 'vh-push') { if (app !== ev.source) gave = {}; app = ev.source; appO = ev.origin; if (d.t === 'vh-ready') { if (go) { open(go); go = ''; } catchUp(); } }
     if (d.t !== 'vh-push') return;
     var sup = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
     var say = function (o) { o.t = 'vh-push-r'; o.q = d.q; o.nt = nt; o.sup = sup; o.perm = o.perm || (sup ? Notification.permission : 'no'); try { ev.source.postMessage(o, ev.origin); } catch (e) {} };
@@ -72,7 +76,7 @@ html,body{background:#0E1532}
     }).catch(function (e) { say({ err: String(e && e.message || e) }); }); }, function () { say({ sub: null, perm: 'default' }); });
     else if (d.q === 'off') reg().then(function (m) { return m.getSubscription(); }).then(function (s) { return s ? s.unsubscribe() : 0; }).then(function () { say({ sub: null }); }, function (e) { say({ err: String(e && e.message || e) }); });
   });
-  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (ev) { if (ev.data && ev.data.t === 'vh-open') open(String(ev.data.p || '').replace(/[^a-z]/g, '')); });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (ev) { if (ev.data && ev.data.t === 'vh-in') give(ev.data); if (ev.data && ev.data.t === 'vh-open') { catchUp(); open(String(ev.data.p || '').replace(/[^a-z]/g, '')); } });
 })();
 </script>
 <script>
