@@ -237,29 +237,37 @@ html,body{background:#0E1532}
     return fetch(d.src).then(function (r) { return r.blob(); }).then(function (b) { return go(h, (d.sub || []).filter(Boolean)).then(function (fh) { return fh.createWritable().then(function (w) { return w.write(b).then(function () { return w.close(); }); }); }); });
   };
   var done = function (h, d) { show('✓ Saved in <b>' + esc(h.name) + '</b>' + (d.sub && d.sub.length ? ' › ' + esc(d.sub.join(' › ')) : '') + '<div style="font-weight:600;opacity:.75;margin-top:3px;word-break:break-all">' + esc(d.name) + '</div>', 5000); };
-  var fail = function (d) { show('Could not save in the folder. It went to Downloads instead.', 6000); plainDl(d); };
+  /* never quietly into Downloads: say what is wrong and let the person choose */
+  var fail = function (d, h, e) { var n = (e && e.name) || ''; ask(h, d, n === 'NotFoundError' ? 'The folder ' + (h ? h.name : '') + ' is not there now.' : n === 'NoModificationAllowedError' || n === 'InvalidStateError' ? 'A file with this name is open in another program. Close it and try again.' : n === 'NotAllowedError' ? 'The computer did not allow saving in this folder.' : 'It could not be saved in the folder.'); };
   var choose = function (d) {
-    window.showDirectoryPicker({ id: 'vhfees', mode: 'readwrite', startIn: 'documents' }).then(function (h) { putH(d.user, h); return write(h, d).then(function () { done(h, d); }); })
-      .catch(function (e) { if (e && e.name === 'AbortError') { bar.style.display = 'none'; return; } fail(d); });
+    window.showDirectoryPicker({ id: 'vhfees', mode: 'readwrite', startIn: 'documents' }).then(function (h) { putH(d.user, h); return write(h, d).then(function () { done(h, d); tell(d.user); }).catch(function (e) { fail(d, h, e); }); })
+      .catch(function (e) { if (e && e.name === 'AbortError') { ask(null, d); return; } fail(d, null, e); });
   };
-  var ask = function (h, d) {
-    show('📄 ' + esc(d.name) + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' + (h ? btn('vsS', '💾 Save in ' + esc(h.name), true) + btn('vsC', 'Change folder') : btn('vsC', '📁 Choose a folder for ' + esc(d.user), true)) + btn('vsD', 'Downloads') + btn('vsX', '✕') + '</div>');
+  var ask = function (h, d, why) {
+    show((why ? '<div style="color:#FFD873;margin-bottom:6px">⚠ ' + esc(why) + '</div>' : '') + '📄 ' + esc(d.name) + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' + (h ? btn('vsS', '💾 Save in ' + esc(h.name), true) + btn('vsC', 'Change folder') : btn('vsC', '📁 Choose a folder for ' + esc(d.user), true)) + btn('vsD', 'Downloads') + btn('vsX', '✕') + '</div>');
     var g = function (i) { return document.getElementById(i); };
-    if (g('vsS')) g('vsS').onclick = function () { h.requestPermission({ mode: 'readwrite' }).then(function (p) { if (p !== 'granted') return fail(d); write(h, d).then(function () { done(h, d); }).catch(function () { fail(d); }); }); };
+    if (g('vsS')) g('vsS').onclick = function () { h.requestPermission({ mode: 'readwrite' }).then(function (p) { if (p !== 'granted') return fail(d, h, { name: 'NotAllowedError' }); tell(d.user); write(h, d).then(function () { done(h, d); }).catch(function (e) { fail(d, h, e); }); }); };
     g('vsC').onclick = function () { choose(d); };
     g('vsD').onclick = function () { bar.style.display = 'none'; plainDl(d); };
     g('vsX').onclick = function () { bar.style.display = 'none'; };
   };
+  /* the app shows the folder in its Settings: name, and whether it is allowed now */
+  var APPW = null, tell = function (u) { getH(u, function (h) { var out = function (ok) { try { APPW.source.postMessage({ t: 'vh-dir', name: h ? h.name : '', ok: ok }, APPW.origin); } catch (e) {} }; if (!h) return out(false); h.queryPermission({ mode: 'readwrite' }).then(function (p) { out(p === 'granted'); }).catch(function () { out(false); }); }); };
+  var test = function (u) { getH(u, function (h) { if (!h) return; var n = 'VedhaOne test.txt'; h.getFileHandle(n, { create: true }).then(function (f) { return f.createWritable().then(function (w) { return w.write('This folder works.').then(function () { return w.close(); }); }); }).then(function () { return h.removeEntry(n); }).then(function () { show('✓ Saving in <b>' + esc(h.name) + '</b> works.', 5000); tell(u); }).catch(function (e) { show('⚠ Saving in <b>' + esc(h.name) + '</b> did not work. Please choose the folder again in Settings.', 9000); tell(u); }); }); };
+  var allow = function (u) { getH(u, function (h) { if (!h) return; h.requestPermission({ mode: 'readwrite' }).then(function (p) { if (p === 'granted') show('✓ Bills and lists are saved in <b>' + esc(h.name) + '</b>.', 4000); else bar.style.display = 'none'; tell(u); }).catch(function () { tell(u); }); }); };
+  var pick = function (u) { window.showDirectoryPicker({ id: 'vhfees', mode: 'readwrite', startIn: 'documents' }).then(function (h) { putH(u, h); setTimeout(function () { test(u); }, 300); }).catch(function () { tell(u); }); };
+  var first = 0;
   addEventListener('message', function (ev) {
     if (!OK.test(String(ev.origin).replace(/^https:\/\//, '.'))) return;
     var d = ev.data || {};
-    if (d.t === 'vh-askcaps') { try { ev.source.postMessage({ t: 'vh-caps', save: can }, ev.origin); } catch (e) {} return; }
-    if (d.t !== 'vh-save' || !/^data:application\/pdf;base64,/.test(String(d.src || ''))) return;
+    if (d.t === 'vh-dir' && can) { APPW = ev; var u = String(d.user || 'VedhaOne').slice(0, 40); if (d.act === 'choose') pick(u); else if (d.act === 'allow') allow(u); else if (d.act === 'test') test(u); else { tell(u); if (!first) { first = 1; getH(u, function (h) { if (h) h.queryPermission({ mode: 'readwrite' }).then(function (p) { if (p === 'granted') return; show('📁 Bills and lists are saved in <b>' + esc(h.name) + '</b>.<br>Chrome asks once: press Allow, then <b>Allow on every visit</b>.<div style="display:flex;gap:8px;margin-top:10px">' + btn('vsA', 'Allow', true) + btn('vsL', 'Later') + '</div>'); document.getElementById('vsA').onclick = function () { allow(u); }; document.getElementById('vsL').onclick = function () { bar.style.display = 'none'; }; }).catch(function () {}); }); } } return; }
+    if (d.t === 'vh-askcaps') { try { APPW = ev; ev.source.postMessage({ t: 'vh-caps', save: can, any: can ? 1 : 0 }, ev.origin); } catch (e) {} return; }
+    if (d.t !== 'vh-save' || !/^data:(application\/pdf|application\/vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet|image\/(png|jpeg));base64,/.test(String(d.src || '')) || !/\.(pdf|xlsx|png|jpg)$/i.test(String(d.name || '.pdf'))) return;
     d.name = String(d.name || 'Vedha.pdf').replace(/[\\/:*?"<>|]/g, ' '); d.user = String(d.user || 'VedhaOne').slice(0, 40); d.sub = (d.sub || []).map(function (x) { return String(x).replace(/[\\/:*?"<>|.]/g, ' ').trim(); }).slice(0, 3);
     if (!can) { plainDl(d); return; }
     getH(d.user, function (h) {
       if (!h) return ask(null, d);
-      h.queryPermission({ mode: 'readwrite' }).then(function (p) { if (p === 'granted') write(h, d).then(function () { done(h, d); }).catch(function () { ask(h, d); }); else ask(h, d); }).catch(function () { ask(h, d); });
+      h.queryPermission({ mode: 'readwrite' }).then(function (p) { if (p === 'granted') write(h, d).then(function () { done(h, d); }).catch(function (e) { fail(d, h, e); }); else h.requestPermission({ mode: 'readwrite' }).then(function (q) { if (q !== 'granted') return ask(h, d); tell(d.user); write(h, d).then(function () { done(h, d); }).catch(function (e) { fail(d, h, e); }); }).catch(function () { ask(h, d); }); }).catch(function () { ask(h, d); });
     });
   });
 })();
